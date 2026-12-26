@@ -201,6 +201,42 @@
           "variant": "recognition"
         }
       ]
+    },
+    {
+      "id": "de-pack-Maklari",
+      "kind": "standalone",
+      "title": "Magyar–német szószedet",
+      "description": "1 997 kártya a szószedet fejezeteinek sorrendjében.",
+      "level": "HU → DE",
+      "deckIds": [
+        "de-Maklari"
+      ],
+      "actions": [
+        {
+          "label": "Word Recognition",
+          "deckId": "de-Maklari",
+          "mode": "words",
+          "variant": "recognition"
+        },
+        {
+          "label": "Word Match",
+          "deckId": "de-Maklari",
+          "mode": "words",
+          "variant": "match"
+        },
+        {
+          "label": "Adaptive words",
+          "deckId": "de-Maklari",
+          "mode": "words",
+          "variant": "progressive"
+        },
+        {
+          "label": "Type words",
+          "deckId": "de-Maklari",
+          "mode": "words",
+          "variant": "typing"
+        }
+      ]
     }
   ],
   "lexicon": "lexicon.csv",
@@ -327,6 +363,22 @@
         "B2"
       ],
       "schema": "sentence"
+    },
+    {
+      "id": "de-Maklari",
+      "name": "Magyar–német szószedet",
+      "file": "words/Maklari.csv",
+      "primaryMode": "words",
+      "compatibleModes": [
+        "words"
+      ],
+      "practiceModes": [
+        "match",
+        "typing",
+        "progressive",
+        "recognition"
+      ],
+      "schema": "word"
     }
   ]
 }
