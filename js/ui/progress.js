@@ -20,43 +20,64 @@ export async function refreshProgress(){
   }catch(e){box.textContent='Progress unavailable. Your stored data was not reset.';console.error(e)}
 }
 
-export function renderRound(detail,session,smart){
-  const marks=session?.round||[], done=marks.length;
-  const n=Math.max(1,Math.ceil((session?.answered||0)/20));
-  const ok=marks.filter(x=>x!=='miss').length;
-  const p=detail.progress||{}, total=p.total||0, stable=p.stable||0;
-  const seen=Math.max(0,total-(p.new||0));
-  const scope=detail.gateEnabled?'Gate '+(1+(detail.gateIndex||0)):smart?'All decks':'Deck';
-  const name=(smart?'Smart · ':'')+'Round '+n;
-  const left=20-done;
-  $('roundName').textContent=name;
-  $('roundCount').textContent=done+' / 20';
-  $('roundResult').textContent=ok+' correct';
-  const cells=$('roundCells');
-  if(cells.children.length!==20){
-    cells.replaceChildren(...Array.from({length:20},()=>document.createElement('i')));
+import {track,mastered} from '../engine/learning.js';
+import {GATE_MASTERY_STREAK} from '../core/constants.js';
+
+// Count each installed row once. A gate is never the denominator here.
+export function deckOverview(rows,recognition,reverse){
+  let seen=0,solid=0,written=0;
+  for(const row of rows){
+    const value=row[track(reverse)];
+    const passed=recognition?mastered(value):row.streak>=GATE_MASTERY_STREAK;
+    if(passed)solid++;
+    if(passed || (recognition ? value?.seen>0 : row.times_seen>0 || row.next_due!=null))seen++;
+    if(mastered(row.writtenRecall))written++;
   }
-  for(let i=0;i<20;i++)cells.children[i].className=marks[i]||(i===done?'next':'');
-  const hint=!left?'Round complete':marks.at(-1)==='recovered'?'Got it this time':left+' left';
-  $('roundHint').textContent=hint;
-  $('roundStable').textContent=stable+' / '+total+' stable';
-  $('roundMeter').setAttribute('aria-label',name+', '+done+' answers, '+ok+' correct. '+hint+'. '+stable+' of '+total+' stable. Open progress details.');
+  return {total:rows.length,seen,solid,written,recognition,reverse};
+}
+
+export function renderRound(detail,session,smart){
+  const p=detail.progress||{}, data=p.overall;
+  const {seen=0,total=0,solid=0,recognition=false,written=0}=data||{};
+  const scope=smart||detail.setName==='All decks'?'All decks':'Full deck';
+  const label=recognition?'stable':'passed';
+  const percent=total?100*seen/total:0;
+  const pct=!total?'—':seen===total?'100%':!seen?'0%':percent<1?'<1%':percent>99?'>99%':Math.round(percent)+'%';
+  $('deckScope').textContent=scope;
+  $('deckFraction').textContent=data?seen+' / '+total+' tried':'Loading…';
+  $('deckPct').textContent=pct;
+  $('deckSeen').style.width=percent+'%';
+  $('deckStrong').style.width=(seen?solid/seen*100:0)+'%';
+  $('deckSolid').textContent=solid+' '+label;
+  $('deckLearning').textContent=(seen-solid)+' learning';
+  $('deckLeft').textContent=(total-seen)+' new';
+  $('roundMeter').setAttribute('aria-label',scope+': '+seen+' of '+total+' tried, '+solid+' '+label+', '+(total-seen)+' new. Show progress details.');
   const hits=detail.scoreOk||0, misses=detail.scoreKo||0, count=hits+misses;
-  const target=Math.ceil(total*.85);
-  const direction=detail.recognitionDirection==='english_to_target'?'EN → '+LANG.toUpperCase():LANG.toUpperCase()+' → EN';
-  const milestone=detail.gateEnabled && total && detail.gateIndex+1<detail.totalGates
-    ? (stable>=target?'Next gate target reached.':(target-stable)+' more stable cards to reach the 85% gate target.'):'';
   const line=(label,num)=>'<div class="breakLine"><span>'+label+'</span><b>'+num+'</b></div>';
+  $('progressTitle').textContent=scope+' · '+pct+' tried';
   $('progressBreakdown').innerHTML=
-    '<h3>'+name+' · '+done+'/20</h3>'+
-    line('<i class="hit"></i>Correct · regular',ok-marks.filter(x=>x==='recovered').length)+
-    line('<i class="recovered"></i>Correct after a miss',marks.filter(x=>x==='recovered').length)+
-    line('<i class="miss"></i>Missed',done-ok)+
-    '<h3>This session</h3>'+line('Correct',hits+' / '+count+(count?' · '+Math.round(100*hits/count)+'%':''))+
-    line('Missed answers',misses)+line('Unresolved cards · both directions',session?.pendingMistakes.size||0)+
-    '<p>Green marks the first success after a miss on the same card in the same direction. Every attempt counts. A later success keeps the original miss visible.</p>'+
-    '<h3>'+scope+' · '+direction+'</h3>'+
-    '<progress aria-label="Stable recognition" max="'+(total||1)+'" value="'+stable+'"></progress>'+
-    line('Stable',stable+' / '+total)+line('In practice',Math.max(0,seen-stable))+line('Not tried yet',total-seen)+
-    '<p>'+milestone+' Stable means two correct answers at least 24 hours apart without a miss in this direction. Spelling is measured separately.</p>';
+    '<h3>'+ (recognition?'Recognition · current direction':'Recall · shared across exercises')+'</h3>'+
+    line('Cards tried',seen+' / '+total)+
+    line(recognition?'Stable':'Passed',solid)+line('Learning',seen-solid)+line('Not tried yet',total-seen)+
+    '<p>'+(recognition?'Stable means two correct answers at least 24 hours apart without a miss in this direction.':'Passed means a streak of at least '+GATE_MASTERY_STREAK+'. Match, typing and other recall exercises share this history.')+
+    ' Repeating a card does not increase coverage.</p>'+
+    (detail.mode==='words'?line('Written from memory',written+' / '+total)+'<p>Two unaided spelling successes at least 24 hours apart without a miss.</p>':'')+
+    (detail.gateEnabled?'<h3>Current gate · '+(detail.gateIndex+1)+' / '+detail.totalGates+'</h3>'+
+     line(p.gateRecognition?'Stable':'Passed',p.mastered+' / '+p.total)+
+     (p.total && detail.gateIndex+1<detail.totalGates?'<p>'+(p.is_complete?'85% target reached.':(Math.ceil(p.total*.85)-p.mastered)+' more to reach the 85% gate target.')+'</p>':''):'')+
+    '<h3>This session</h3>'+line('Correct',hits+' / '+count+(count?' · '+Math.round(100*hits/count)+'%':''))+line('Missed answers',misses);
+  const s=recognition?session:null;
+  const missed=s?s.missed.size:detail.recallMissed||0;
+  const pending=s?s.pendingMistakes.size:detail.recallPending||0;
+  const done=s?s.done:detail.recallCorrect||0;
+  const target=s?s.batchSize:Math.min(total||10,Math.max(10,Math.ceil(done/10)*10));
+  const goal=(s?'Round '+s.batch:'Goal')+' · '+done+'/'+target;
+  const repair=missed?(missed-pending)+'/'+missed+' recovered':hits+' correct';
+  $('sessionGoal').textContent=goal;
+  $('sessionRepair').textContent=repair;
+  $('goalFill').style.width=(target?Math.min(100,100*done/target):0)+'%';
+  $('roundMeter').setAttribute('aria-label',scope+': '+seen+' of '+total+' tried, '+solid+' '+label+'. '+goal+', '+repair+'. Show details.');
+  $('progressBreakdown').innerHTML+=line(s?'Planned cards':'Distinct cards correct',done+' / '+target)+
+    line('Recovered after a miss',missed-pending+' / '+missed)+line('Still to correct',pending)+
+    '<p>'+(s?'Retries do not advance the round. Each card and direction counts once for recovery.':'The goal advances in tens of different cards answered correctly this session.')+' Recovered means the most recent attempt was correct.</p>';
 }

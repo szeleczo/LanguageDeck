@@ -99,7 +99,7 @@ async function loadRecognition() {
     queue: [],
     retries: [],
     answered: 0,
-    round: [], pendingMistakes: new Set(),
+    missed:new Set(), pendingMistakes:new Set(), batch:0, batchSize:0, done:0,
     recent: [],
     current: null,
     locked: false,
@@ -130,6 +130,9 @@ function renderRecognitionQuestion(session, question) {
     $("recognitionFeedback").textContent = "This scope needs a translation and three distinct, unambiguous alternatives. Try another gate, Whole table, or another deck.";
     return;
   }
+  const state=question.entry.row[track(session.reverse)];
+  const reason=session.pendingMistakes.has(track(session.reverse)+':'+question.entry.row.id)?'Retry':!state?'New in this direction':state.due<=Date.now()?'Review due':mastered(state)?'Reinforcement':'Learning';
+  $("recognitionDirection").textContent+='  ·  '+reason;
   $("recognitionPrompt").textContent = question.prompt;
   $("recognitionPrompt").lang = session.reverse ? "en" : session.language;
   $("recognitionContainer").classList.toggle("recognition-long", question.options.some(o => o.text.length > 52));
@@ -161,6 +164,7 @@ function nextRecognitionQuestion(session = runtime.recognitionSession) {
   const retryIndex = session.retries.findIndex(r => r.after <= session.answered && !session.recent.includes(r.entry.row.id));
   if (retryIndex >= 0) entry = session.retries.splice(retryIndex, 1)[0].entry;
   if (entry) question = ldRecognitionQuestion(entry, session.entries, session.reverse);
+  session.retry=!!question;
   if (!session.queue.length) {
     session.queue = session.prompts.filter(e=>!session.retries.some(r=>r.entry.row.id===e.row.id));
     if(!session.queue.length)session.queue=session.prompts.slice();
@@ -170,11 +174,18 @@ function nextRecognitionQuestion(session = runtime.recognitionSession) {
     }
     session.queue.sort((a, b) => Number(session.recent.includes(a.row.id)) - Number(session.recent.includes(b.row.id)));
   }
+  if(!question && (!session.batchSize || session.done>=session.batchSize)){
+    session.batch++;
+    session.batchSize=session.queue.length;
+    session.done=0;
+  }
   while (!question && session.queue.length) {
     entry = session.queue.shift();
     question = ldRecognitionQuestion(entry, session.entries, session.reverse);
+    if(!question)session.batchSize--;
   }
   if (question) {
+    if(session.retry && session.queue.includes(entry) && session.done<session.batchSize)session.batchSize--;
     session.queue=session.queue.filter(x=>x.row.id!==entry.row.id);
     session.recent.push(entry.row.id);
     session.recent = session.recent.slice(-2);
@@ -200,13 +211,10 @@ async function answerRecognition(index, session = runtime.recognitionSession, ex
       button.lastElementChild.textContent += " ✗";
     }
   });
-  if(session.kind==='words'){
-    if(session.answered%20===0)session.round=[];
-    const key=track(reverse)+':'+question.entry.row.id;
-    const recovered=correct && session.pendingMistakes.delete(key);
-    if(!correct)session.pendingMistakes.add(key);
-    session.round.push(!correct?'miss':recovered?'recovered':'hit');
-  }
+  const identity=track(reverse)+':'+question.entry.row.id;
+  if(!session.retry && session.done<session.batchSize)session.done++;
+  if(correct)session.pendingMistakes.delete(identity);
+  else {session.missed.add(identity);session.pendingMistakes.add(identity)}
   session.answered++;
   if (correct) runtime.correctCount++;else {
     runtime.wrongCount++;
@@ -222,12 +230,13 @@ async function answerRecognition(index, session = runtime.recognitionSession, ex
   // Saving remains serialized and flushable, but does not slow down the next card.
   await queuePracticeWrite(async () => {
     try {
-      if(session.kind==="words"){
+      {
+        const table=session.kind==="words"?"word_pairs":"sentence_pairs";
         const id=question.entry.row.id, key=track(reverse);
-        const row=await DB.getById("word_pairs",id);
+        const row=await DB.getById(table,id);
         if(!row)throw Error("Card no longer installed");
         row[key]=answer(row[key],correct);
-        await DB.update("word_pairs",row);
+        await DB.update(table,row);
         question.entry.row[key]=row[key];
         if(session===runtime.recognitionSession)await refreshGateInfo();
       }

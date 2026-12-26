@@ -406,6 +406,7 @@ function updateArticleChannel(row, correct, profile) {
 }
 import {answer as recordTrack} from './learning.js';
 async function recordAnswer(table, itemId, correct, profile, evidence = null, deferWordGlobalSync = false) {
+  const log=runtime.recallLog;
   const row = await DB.getById(table, itemId);
   if (!row) return null;
   if(table==="word_pairs" && evidence?.fullAttempt && (!correct||evidence.independent)){
@@ -444,6 +445,10 @@ async function recordAnswer(table, itemId, correct, profile, evidence = null, de
   row.next_due = table === "word_pairs" ? earliestDue(row.word_next_due, row.article_next_due) : row.word_next_due;
   row.last_seen = nowIso();
   await DB.update(table, row);
+  if(log){
+    if(correct){log.correct.add(itemId);log.pending.delete(itemId)}
+    else {log.missed.add(itemId);log.pending.add(itemId)}
+  }
   if (table === "word_pairs") Object.defineProperty(row, SESSION_WORD_TRANSITION, {
     configurable: true,
     value: {
@@ -482,6 +487,7 @@ function scheduleGuidedPhaseCompletion() {
   }, 650);
 }
 function resetSessionMistakes() {
+  runtime.recallLog={missed:new Set(),pending:new Set(),correct:new Set()};
   runtime.sessionMistakeReturns = new Map();
   runtime.sessionArticleBlockedIds = new Set();
   runtime.wordInterleaveCooldown = new Map();

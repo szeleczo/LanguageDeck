@@ -34,9 +34,11 @@ assert(ids.get('practiceLibrary').innerHTML.includes('Word Recognition'));
 const {DB}=await import('../js/core/database.js'),{runtime}=await import('../js/core/state.js');
 const tables={word_pairs:[],sentence_pairs:[],reading_items:[],reading_patterns:[],reading_units:[]};
 Object.assign(DB,{open:async()=>{},getAllRecords:async t=>structuredClone(tables[t]),getAll:async(t,d,s)=>tables[t].filter(r=>r.deck===d&&(s==='__all__'||s===r.set_name)),getById:async(t,id)=>structuredClone(tables[t].find(x=>x.id===id)),getSets:async(t,d)=>[...new Set(tables[t].filter(x=>x.deck===d).map(x=>x.set_name))].map(set_name=>({set_name})),deleteWhere:async()=>0,bulkInsert:async(t,rows)=>rows.forEach(row=>tables[t].push({...row,id:tables[t].length+1})),update:async(t,r)=>{tables[t][r.id-1]=structuredClone(r)}});
+const {updatePracticeShell}=await import('../js/ui/shell.js');
 let count=0;
 for(let language of ['de','it'])for(let pkg of json('decks/'+language+'/manifest.json').catalogPackages)for(let a of pkg.actions){
  const {startCatalogIntegrated}=await import('../js/ui/shell.js');await startCatalogIntegrated({...a,language});const q=LanguageDeckPractice.snapshot();assert.equal(q.mode,a.mode);assert.equal(q.deck??q.language,language);
+ updatePracticeShell(q);assert.equal(ids.get('roundMeter').hidden,false);
  if(a.variant==='recognition'){assert.equal(runtime.recognitionSession.current.options.length,4);assert(runtime.recognitionSession.current.prompt)}
  await ids.get('practiceBackBtn').onclick(); count++;
 }
@@ -76,13 +78,13 @@ await ids.get('recognitionOptions').children[session.current.options.findIndex(x
 assert.equal(runtime.practiceWriteErrors,0);assert.equal(clicked.choiceForward.wrong,1);
 assert.equal(clicked.choiceReverse,undefined);assert.equal(clicked.writtenRecall,undefined);
 assert.equal(session.retries.length,1);
-const {updatePracticeShell}=await import('../js/ui/shell.js');
 const snapshot=LanguageDeckPractice.snapshot();
 updatePracticeShell(snapshot);
 assert.equal(ids.get('practiceStudyTitle').textContent,'Word Recognition');
 assert.equal(ids.get('roundMeter').hidden,false);
-assert.equal(ids.get('roundCells').children.length,20);
-assert.equal(ids.get('roundCells').children[0].className,'miss');
+assert.equal(ids.get('sessionGoal').textContent,'Round 1 · 1/20');
+assert.equal(ids.get('sessionRepair').textContent,'0/1 recovered');
+assert.equal(snapshot.progress.overall.seen,1);
 assert.equal((await LanguageDeckPractice.dataCheck()).progress.learning,1);
 let roundtrip=stateFromDeltaWire(await createDeltaWire());
 assert(roundtrip.practice.some(i=>i.state.choiceForward?.wrong===1));
@@ -94,19 +96,12 @@ for(let i=2;i<=21;i++){
  nextRecognitionQuestion(session);
  await ids.get('recognitionOptions').children[session.current.options.findIndex(x=>x.correct)].onclick();
  updatePracticeShell(LanguageDeckPractice.snapshot());
- assert.equal(ids.get('roundCount').textContent,((i-1)%20+1)+' / 20');
- assert.equal(ids.get('roundName').textContent,'Smart · Round '+Math.ceil(i/20));
- if(i===4){
-  assert.equal(session.round[3],'recovered');
-  assert.equal(session.pendingMistakes.size,0);
- }
- if(i===20)assert.equal(ids.get('roundHint').textContent,'Round complete');
+ assert.equal(session.done,i-(i>=4?1:0));
+ if(i===4)assert.equal(ids.get('sessionRepair').textContent,'1/1 recovered');
 }
-assert.equal(ids.get('roundCells').children[1].className,'next');
-assert.equal(ids.get('roundResult').textContent,'1 correct');
+assert.equal(ids.get('goalFill').style.width,'100%');
 assert.match(ids.get('progressBreakdown').innerHTML,/20 \/ 21/);
-updatePracticeShell({...snapshot,wordMode:'typing'});
-assert.equal(ids.get('roundMeter').hidden,true);
+assert.equal(LanguageDeckPractice.snapshot().progress.overall.seen,20);
 await ids.get('practiceBackBtn').onclick();
 assert.equal(runtime.gateEnabled,true);assert.equal(runtime.newItemOrder,'csv');
 assert.equal(runtime.recognitionDirection,'english_to_target');

@@ -1,3 +1,7 @@
+# LanguageDeck 5.3.0 – Practice progress
+
+Full-deck coverage, separate gate target, recognition rounds and session recovery. Tap the meter for detail.
+
 # LanguageDeck 5.2.2 – Progress
 
 One mark per answer, grouped by five. Blue: correct. Amber: missed. Green: a previously missed card answered correctly in the same direction during this session. Tap to inspect the round, session and long-term progress. No database changes.

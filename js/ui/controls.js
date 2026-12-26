@@ -163,6 +163,9 @@ function currentPracticeStateDetail() {
     },
     pendingWrites: runtime.practicePendingWrites,
     writeErrors: runtime.practiceWriteErrors,
+    recallCorrect:runtime.recallLog?.correct.size||0,
+    recallPending:runtime.recallLog?.pending.size||0,
+    recallMissed:runtime.recallLog?.missed.size||0,
     sessionUnique: runtime.sessionLoadedIds.size,
     mistakeReturns: mistakeReturnCount(),
     sessionNewAnswers: runtime.sessionNewAnswers,
@@ -208,7 +211,7 @@ function renderSessionDirectionControl() {
     select.dataset.directionType = signature;
   }
   select.value = recognition ? runtime.recognitionDirection === "english_to_target" ? "english_first" : "target_first" : runtime.columnOrder;
-  hint.textContent = recognition ? "Choose which language is shown and which language you answer in." + (runtime.currentGame==="words" ? " Tap the round bar for your session and stable words. Blue means correct, striped amber means missed, and green means correct after a miss." : "") : "Choose the order of the two matching columns.";
+  hint.textContent = recognition ? "Choose which language is shown and which language you answer in." + (runtime.currentGame==="words" ? " Tap the deck bar for details." : "") : "Choose the order of the two matching columns.";
 }
 function changeSessionDirection(value) {
   if (!["english_first", "target_first"].includes(value)) return;
@@ -223,7 +226,7 @@ function changeSessionDirection(value) {
       cancelRecognitionAdvance();
       session.advanceRemaining = null;
       session.reverse = direction === "english_to_target";
-      session.queue=[];session.retries=[];
+      session.queue=[];session.retries=[];session.batchSize=0;session.done=0;session.retry=false;
       refreshGateInfo();
       if (entry && !answered) renderRecognitionQuestion(session, ldRecognitionQuestion(entry, session.entries, session.reverse));else nextRecognitionQuestion(session);
     }
@@ -656,6 +659,7 @@ function rebuildGateSelect() {
     gateSelect.appendChild(o);
   }
 }
+import {deckOverview} from './progress.js';
 import {choiceProgress} from '../engine/learning.js';
 async function refreshGateInfo() {
   if (runtime.currentGame === "text") {
@@ -702,19 +706,20 @@ async function refreshGateInfo() {
   runtime.totalGates = total_gates;
   runtime.currentGateIndex = runtime.totalGates > 0 ? Math.min(runtime.currentGateIndex, runtime.totalGates - 1) : 0;
   const rowsForProgress = runtime.gateEnabled ? fetchGateRows(all, runtime.currentGateIndex, useGateSize) : all;
-  const choices=runtime.currentGame==='words'&&recognitionActive();
+  const choices=recognitionActive();
   const progress = choices?choiceProgress(rowsForProgress,runtime.recognitionDirection==='english_to_target'):runtime.guidedPractice && runtime.currentSetName === runtime.guidedPractice.setName ? guidedProgressForRows(rowsForProgress, runtime.guidedPractice) : computeProgress(rowsForProgress);
   const intakeOccupied = runtime.currentGame === "words" ? countLearning(rowsForProgress) : 0;
   const intakeLimit = runtime.currentGame === "words" ? activeLearningPoolLimit(rowsForProgress) : 0;
   const nextGateReady = !runtime.guidedPractice && runtime.gateEnabled && progress.is_complete && runtime.currentGateIndex < runtime.totalGates - 1;
   const remaining = Math.max(0, progress.total - progress.mastered);
   gateLabel.textContent = runtime.guidedPractice ? "Chapter Study" : runtime.gateEnabled ? `Gate ${runtime.totalGates === 0 ? 0 : runtime.currentGateIndex + 1} / ${runtime.totalGates}${runtime.gateContinuationMode ? " · Review" : nextGateReady ? " · Ready" : ""}` : "All items";
-  gateProgressText.textContent = choices ? `${progress.percent}% stable` : `${progress.percent}%`;
+  gateProgressText.textContent = choices ? `${progress.stable}/${progress.total} stable` : `${progress.mastered}/${progress.total} passed`;
   $("gdMasteredLabel").textContent=choices?"Stable":"Mastered";
   $("gdRecognitionNote").hidden=!choices;
   gateStatsText.textContent = choices ? "Stable recognition: "+progress.stable+" / "+progress.total : `Mastered: ${progress.mastered} / ${progress.total}`;
   gateMetaText.textContent = choices?"Two correct answers at least 24 h apart · "+progress.due+" due": runtime.guidedPractice ? `Guided target: ${runtime.guidedPractice.target} · the phase ends at 100%` : `New: ${progress.new} · Due: ${progress.due} · Unlock at 85% · Streak threshold: 2`;
-  gateProgressFill.style.width = `${progress.percent}%`;
+  gateProgressFill.style.width = (progress.total?100*progress.mastered/progress.total:0)+"%";
+  $("gateGoal").textContent=!progress.total?"":progress.is_complete?"85% target reached":(Math.ceil(progress.total*.85)-progress.mastered)+" more to reach 85%";
   gateExpandBtn.title = choices ? `${progress.stable} of ${progress.total} stable in this direction. Show gate details.` : nextGateReady ? `Next gate is open. ${progress.mastered} of ${progress.total} learned.` : `${progress.mastered} of ${progress.total} learned; ${remaining} remaining.`;
   gateExpandBtn.setAttribute("aria-label", gateExpandBtn.title);
   gateDetailTitle.textContent = runtime.gateEnabled ? `Gate ${runtime.totalGates === 0 ? 0 : runtime.currentGateIndex + 1} of ${runtime.totalGates}` : "All items";
@@ -739,6 +744,8 @@ async function refreshGateInfo() {
   if (liArrows) liArrows.classList.toggle("hidden", !runtime.gateEnabled);
   runtime.lastPracticeProgress = {
     ...progress,
+    gateRecognition:choices,
+    overall:deckOverview(all,recognitionActive(),runtime.recognitionDirection==='english_to_target'),
     totalGates: total_gates,
     gateIndex: runtime.currentGateIndex,
     intakeOccupied,

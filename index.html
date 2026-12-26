@@ -83,33 +83,22 @@
     <button class="icon" id="practiceSettingsBtn" aria-label="App settings" title="App settings">⚙</button>
   </header>
   <button type="button" id="roundMeter" hidden aria-haspopup="dialog" aria-controls="progressDialog">
-    <span class="meterTop"><strong id="roundName"></strong><span id="roundCount"></span><span id="roundResult"></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
-    <span id="roundCells" aria-hidden="true"></span>
-    <span class="meterSub"><span id="roundHint"></span><span id="roundStable"></span></span>
+    <span class="meterTop"><strong id="deckScope"></strong><span id="deckFraction"></span><b id="deckPct"></b><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <span class="deckTrack" aria-hidden="true"><span id="deckSeen"><span id="deckStrong"></span></span></span>
+    <span class="meterSub"><span id="deckSolid"></span><span id="deckLearning"></span><span id="deckLeft"></span></span>
+    <span class="sessionBand"><span id="sessionGoal"></span><span class="goalTrack"><i id="goalFill"></i></span><span id="sessionRepair"></span></span>
   </button>
   <dialog id="progressDialog" aria-labelledby="progressTitle">
-    <form method="dialog"><h2 id="progressTitle">Word Recognition</h2><button aria-label="Close progress" autofocus>×</button></form>
+    <form method="dialog"><h2 id="progressTitle">Deck progress</h2><button aria-label="Close progress" autofocus>×</button></form>
     <div id="progressBreakdown"></div>
+    
   </dialog>
-  <div class="integrated-practice-progress" id="practiceProgressStrip" aria-live="polite">
-    <strong id="practiceProgressScope">Loading…</strong>
-    <span class="practice-progress-counts" id="practiceProgressCounts">Reading practice progress…</span>
-    <span class="practice-progress-score" id="practiceProgressScore">0 ✓ · 0 ✗</span>
-    <button class="practice-progress-mini" id="practiceProgressToggle" type="button" aria-label="Show session progress" title="Tap to switch between deck and session progress">
-      <span class="practice-progress-segment practice-progress-stable" id="practiceProgressStable"></span>
-      <span class="practice-progress-segment practice-progress-recall" id="practiceProgressRecall"></span>
-      <span class="practice-progress-segment practice-progress-learned" id="practiceProgressLearned"></span>
-      <span class="practice-progress-segment practice-progress-learning" id="practiceProgressLearning"></span>
-      <span class="practice-progress-segment practice-progress-met" id="practiceProgressMet"></span>
-      <span class="practice-progress-depth" id="practiceProgressDepth"></span>
-    </button>
-  </div>
   <div class="gate-strip integrated-gate-strip" id="gatePanel">
     <button aria-label="Previous gate" class="gate-nav" id="prevGateBtn">‹</button>
     <button aria-label="Show gate details" class="gate-summary" id="gateExpandBtn" type="button">
       <div class="gate-summary-text"><span><strong id="gateLabel">Gate —</strong></span><span class="gate-pct" id="gateProgressText">—</span></div>
       <div class="gate-progress-bar">
-<div class="gate-progress-fill" id="gateProgressFill"></div></div>
+<div class="gate-progress-fill" id="gateProgressFill"></div></div><div id="gateGoal"></div>
     </button>
     <button aria-label="Next gate" class="gate-nav" id="nextGateBtn">›</button>
   </div>
@@ -340,7 +329,7 @@
 <div class="modal-backdrop" id="settingsModal">
 <div class="modal-card wide">
 <div class="modal-title">Settings</div>
-<div class="meta" id="appBuildLabel">Build 5.2.2</div>
+<div class="meta" id="appBuildLabel">Build 5.3.0</div>
 <details class="settings-section relocated" data-utility-section="game">
 <summary>Game</summary>
 <div class="settings-section-body">
@@ -392,7 +381,7 @@
 <div class="session-controls-stat"><b id="sessionScopeStatus">—</b><span>current learning scope</span></div>
 </div>
 <p class="session-controls-explanation" id="sessionControlsExplanation">The actual new-item share appears after your first answered word card.</p>
-<p class="session-controls-explanation">Progress colors: met → practising → recalled twice → strong recall → stable. The thin blue line is total knowledge depth.</p>
+<p class="session-controls-explanation">The top bar counts each card once across the entire deck. Tap it for your session and full breakdown. The gate below tracks only this block.</p>
 <div class="session-controls-shortcuts">
 <button class="secondary hidden" id="sessionNextGateBtn" type="button">Open next block</button>
 <button class="secondary hidden" id="sessionWholeTableBtn" type="button">Use whole table</button>

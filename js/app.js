@@ -48,16 +48,12 @@ runtime.ACTIVE_PRACTICE_MODE = null;
 runtime.PRACTICE_RETURN_VIEW = 'practice';
 runtime.PRACTICE_DOCK_OBSERVER = null;
 runtime.PRACTICE_PENDING_OPTIONS = null;
-runtime.PRACTICE_PROGRESS_VIEW = 'deck';
+
 runtime.LAST_PRACTICE_DETAIL = {};
 runtime.LAST_SESSION_ADVANCE_RENDERED = 0;
 window.addEventListener('ld-practice-state', e => updatePracticeShell(e.detail || {}));
 installArchitectureShells();
-$('practiceProgressToggle').onclick = () => {
-  if ($('practiceProgressToggle').disabled) return;
-  runtime.PRACTICE_PROGRESS_VIEW = runtime.PRACTICE_PROGRESS_VIEW === 'deck' ? 'session' : 'deck';
-  updatePracticeShell(window.LanguageDeckPractice?.snapshot?.() || runtime.LAST_PRACTICE_DETAIL);
-};
+
 $('practiceCommandPill').onclick = () => !runtime.smartRestore && window.LanguageDeckPractice?.openSetup?.();
 $('practiceBackBtn').onclick = () => exitIntegratedPractice();
 $('practiceDockEndBtn').onclick = () => exitIntegratedPractice();
@@ -897,7 +893,7 @@ window.LanguageDeckPractice = {
     if (runtime.currentSetName === "__all__" && (runtime.currentGame === "grammar" || runtime.currentGame === "sentences")) all = all.filter(r => setSupportsStudyMode(r.set_name, runtime.currentGame, runtime.currentDeck));
     const useGateSize = runtime.currentGame === "words" ? runtime.gateSize : Math.min(runtime.gateSize, 50);
     const scopeRows = runtime.gateEnabled ? fetchGateRows(all, runtime.currentGateIndex, useGateSize) : all;
-    const recognition=runtime.currentGame==='words' && ldRecognitionMode(runtime.wordMode);
+    const recognition=ldRecognitionMode(runtime.currentGame==='words'?runtime.wordMode:runtime.sentenceMode);
     const measure=rows=>recognition?choiceProgress(rows,runtime.recognitionDirection==='english_to_target'):runtime.guidedPractice?guidedProgressForRows(rows,runtime.guidedPractice):computeProgress(rows);
     const progress=measure(scopeRows), deckProgress=measure(all),
       now = nowIso();

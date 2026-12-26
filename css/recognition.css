@@ -75,17 +75,32 @@ html.recognition-practice-active #legacyPracticeRoot .recognition-options{gap:8p
 .meterTop,.meterSub,.breakLine,.vocabHeading,#progressDialog form{display:flex;align-items:center;justify-content:space-between;gap:7px}
 .meterTop{font-size:13px;font-weight:650;line-height:18px}
 .meterTop strong{letter-spacing:-.02em}
-#roundCount{color:var(--accent);font-weight:800}
-#roundResult{margin-left:auto}
-.meterTop svg,.meterSub,.vocabHeading span{color:var(--muted)}
-.meterSub{font-size:11.5px;line-height:14px;font-weight:550}
-#roundCells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
-#roundCells i,.breakLine i{height:9px;border-radius:3px;display:block;background:var(--line)}
-#roundCells i:nth-child(5n+1):not(:first-child){margin-left:3px}
-#roundCells .next{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent2)}
-#roundCells .hit,.breakLine .hit{background:var(--accent)}
-#roundCells .recovered,.breakLine .recovered{background:var(--good);border-radius:10px}
-#roundCells .miss,.breakLine .miss{background:repeating-linear-gradient(120deg,#f3ad45 0 3px,#ac6418 3px 5px)}
+#roundMeter{--sky:#7fc5fb;--teal:#139e89;gap:6px;cursor:pointer;box-sizing:border-box}
+#deckFraction,.meterTop svg,.meterSub,.vocabHeading span{color:var(--muted)}
+#deckFraction{font-weight:550;font-size:.94em}
+#deckPct{margin-left:auto;color:var(--accent);font-size:15px;letter-spacing:-.03em}
+.deckTrack,.goalTrack,#deckSeen,#deckStrong,#goalFill{display:block;height:100%}
+.deckTrack,.goalTrack{background:var(--line);border-radius:20px;overflow:hidden;height:9px}
+#deckSeen{background:var(--sky);overflow:hidden;border-radius:inherit}
+#deckStrong{background:linear-gradient(100deg,var(--accent),#526af3)}
+.meterSub,.sessionBand{font-size:12px;line-height:16px;font-weight:550}
+.meterSub span{display:inline-flex;align-items:center;gap:5px}
+.meterSub span:before{content:"";width:7px;height:7px;border-radius:50%;background:var(--line)}
+#deckSolid:before{background:var(--accent)}
+#deckLearning:before{background:var(--sky)}
+.sessionBand{display:grid;grid-template-columns:auto minmax(18px,1fr) auto;align-items:center;gap:10px;border-top:1px solid var(--line);padding-top:6px;font-weight:680}
+.goalTrack{height:5px}
+#goalFill{background:linear-gradient(90deg,var(--teal),#40ceae);border-radius:inherit}
+#sessionRepair{color:var(--good)}
+#gatePanel{gap:2px;margin:6px auto;border:1px solid var(--line);background:var(--surface);border-radius:17px;overflow:hidden}
+#gatePanel .gate-nav,#gatePanel .gate-summary{border:none!important;min-height:44px;box-shadow:none;margin:0;transform:none}
+#gatePanel .gate-summary{gap:4px;padding:7px 8px;min-width:0}
+#gatePanel .gate-summary-text{gap:4px;font-size:12px;flex-wrap:wrap}
+#gatePanel .gate-progress-bar{height:5px;position:relative;background:var(--line);border-radius:10px}
+#gatePanel .gate-progress-bar:after{content:"";position:absolute;inset:0 auto 0 85%;width:2px;background:var(--text);opacity:.6}
+#gateGoal{font-size:11px;color:var(--muted);line-height:1.15}
+@media(prefers-reduced-motion:no-preference){#deckSeen,#deckStrong,#goalFill{transition:width .32s ease-out}}
+@media(max-width:355px){.meterSub,.sessionBand{font-size:10.5px;gap:5px}}
 #progressDialog{width:min(390px,94vw);padding:0 20px 16px;max-height:85dvh;border:1px solid var(--line);border-radius:24px;color:var(--text);background:var(--surface);box-shadow:var(--shadow);overflow:auto;overscroll-behavior:contain}
 #progressDialog::backdrop{background:rgb(8 19 41 / .45);backdrop-filter:blur(4px)}
 #progressDialog form{position:sticky;top:0;background:var(--surface);padding:10px 0;border-bottom:1px solid var(--line)}
@@ -102,6 +117,6 @@ html.recognition-practice-active #legacyPracticeRoot .recognition-options{gap:8p
 progress::-webkit-progress-bar{background:var(--line)}
 progress::-webkit-progress-value{background:var(--accent);border-radius:99px}
 progress::-moz-progress-bar{background:var(--accent);border-radius:99px}
-@media(max-height:600px){#roundMeter{gap:4px;padding-block:4px}.meterSub{display:none}}
-@media(max-width:355px){.meterTop{font-size:11px;gap:4px}#roundCells{gap:2px}}
+@media(max-height:600px){#roundMeter{gap:4px;padding-block:4px}.meterSub{font-size:10px;line-height:11px}.sessionBand{padding-top:3px}}
+@media(max-width:355px){.meterTop{font-size:11px;gap:4px}}
 @media(prefers-reduced-motion:reduce){.integrated-practice-progress .practice-progress-segment,.integrated-practice-progress .practice-progress-depth,.integrated-gate-strip .gate-progress-fill{transition:none}}

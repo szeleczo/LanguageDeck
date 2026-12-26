@@ -401,68 +401,11 @@ function updatePracticeShell(detail = {}) {
 
     languageLabel = detail.languageLabel || detail.deck?.toUpperCase() || '';
   const recognition = mode === 'words' && ldRecognitionMode(detail.wordMode);
-  const canShowSession = mode === 'words' && !ldRecognitionMode(detail.wordMode);
-  if (!canShowSession) runtime.PRACTICE_PROGRESS_VIEW = 'deck';
   $('practiceStudyTitle').textContent = recognition ? 'Word Recognition' : [practiceModeLabel(mode), detail.variant].filter(Boolean).join(' · ');
   $('practiceStudySub').textContent = detail.guided ? detail.guidedLabel || [languageLabel, detail.setName].filter(Boolean).join(' · ') : [languageLabel, detail.setName].filter(Boolean).join(' · ') || ('Standalone deck');
   $('integratedPracticeSettingsLabel').textContent = `${languageLabel ? languageLabel + ' · ' : ''}${practiceModeLabel(mode)}${detail.setName ? ' · ' + detail.setName : ''}`;
-  const stable = Math.max(0, p.stable ?? p.mastered ?? 0),
-    recall = Math.max(0, p.recall || 0),
-    learned = Math.max(0, p.learned || 0),
-    learning = Math.max(0, p.learning ?? (p.total || 0) - (p.new || 0) - stable),
-    met = Math.max(0, p.met || 0),
-    total = Math.max(0, p.total || 0),
-    depthPercent = Math.max(0, Math.min(100, p.depthPercent ?? p.percent ?? 0));
-  const sessionNew = Math.max(0, detail.sessionNewAnswers || 0),
-    sessionReview = Math.max(0, detail.sessionReviewAnswers || 0),
-    articleReturns = Math.max(0, detail.sessionArticleReturns || 0);
-  const sessionAdvanced = Math.max(0, detail.sessionProgressAdvances || 0),
-    sessionReinforced = Math.max(0, detail.sessionReinforcements || 0),
-    sessionMastered = Math.max(0, detail.sessionMasteryGains || 0),
-    sessionStable = Math.max(0, detail.sessionStableGains || 0);
-  const sessionProgressTotal = sessionAdvanced + sessionReinforced,
-    sessionGoal = 30;
-  const sessionView = canShowSession && runtime.PRACTICE_PROGRESS_VIEW === 'session';
-  const remaining = Math.max(0, total - (p.mastered || 0)),
-    gateReady = detail.gateEnabled !== false && !!p.is_complete && (detail.gateIndex || 0) < Math.max(0, (detail.totalGates || 0) - 1);
-  $('practiceProgressScope').textContent = sessionView ? 'This session' : detail.guided ? 'Learning goal' : detail.gateEnabled === false ? 'Whole table' : `Gate ${(detail.gateIndex || 0) + 1}/${detail.totalGates || 0}${gateReady ? ' · ready' : ''}`;
-  $('practiceProgressCounts').textContent = sessionView ? `${Math.min(sessionGoal, sessionProgressTotal)}/${sessionGoal} useful · ${sessionAdvanced} advanced · ${sessionReinforced} reinforced` : detail.guided ? `${p.mastered || 0} / ${p.total || 0} mastered` : detail.gateEnabled === false ? `${p.new || 0} new · ${depthPercent}% depth · ${stable} stable` : `${p.new || 0} new · ${depthPercent}% depth · ${gateReady ? 'next block open' : `${remaining} to learn`}`;
-
-  const score = $('practiceProgressScore');
-  score.textContent = `${detail.scoreOk || 0} ✓ · ${detail.scoreKo || 0} ✗`;
-  score.title = canShowSession ? `${sessionAdvanced} answers moved learning forward; ${sessionReinforced} reinforced already learned material.` : '';
-  score.setAttribute('aria-label', canShowSession ? `${detail.scoreOk || 0} correct, ${sessionAdvanced} advanced, ${sessionReinforced} reinforced, ${detail.scoreKo || 0} wrong` : `${detail.scoreOk || 0} correct, ${detail.scoreKo || 0} wrong`);
-  if (sessionAdvanced > runtime.LAST_SESSION_ADVANCE_RENDERED) {
-    score.classList.remove('progress-earned');
-    void score.offsetWidth;
-    score.classList.add('progress-earned');
-    setTimeout(() => score.classList.remove('progress-earned'), 450);
-  }
-  runtime.LAST_SESSION_ADVANCE_RENDERED = sessionAdvanced;
-  const sessionAdvancedShown = Math.min(sessionGoal, sessionAdvanced),
-    sessionReinforcedShown = Math.min(Math.max(0, sessionGoal - sessionAdvancedShown), sessionReinforced);
-  const stablePct = sessionView ? sessionAdvancedShown / sessionGoal * 100 : total ? stable / total * 100 : 0;
-  const recallPct = sessionView ? 0 : total ? recall / total * 100 : 0;
-  const learnedPct = sessionView ? 0 : total ? learned / total * 100 : 0;
-  const learningPct = sessionView ? sessionReinforcedShown / sessionGoal * 100 : total ? learning / total * 100 : 0;
-  const metPct = sessionView ? 0 : total ? met / total * 100 : 0;
-  $('practiceProgressStable').style.width = `${stablePct}%`;
-  $('practiceProgressRecall').style.width = `${recallPct}%`;
-  $('practiceProgressLearned').style.width = `${learnedPct}%`;
-  $('practiceProgressLearning').style.width = `${learningPct}%`;
-  $('practiceProgressMet').style.width = `${metPct}%`;
-  $('practiceProgressDepth').style.width = `${sessionView ? Math.min(100, sessionProgressTotal / sessionGoal * 100) : depthPercent}%`;
-  const toggle = $('practiceProgressToggle');
-  toggle.disabled = !canShowSession;
-  toggle.setAttribute('aria-label', sessionView ? 'Show deck progress' : 'Show session progress');
-  toggle.title = canShowSession ? sessionView ? 'Session goal: useful correct answers. Tap for deck progress.' : `Stable ${stable} · recall ${recall} · learned ${learned} · first success ${learning} · met ${met} · new ${p.new || 0}. Tap for session progress.` : 'Progress';
-  $('practiceProgressStrip').classList.toggle('hidden',recognition);
-  $('roundMeter').hidden=!recognition;
-  if(recognition)renderRound(detail,runtime.recognitionSession,!!runtime.smartRestore);
-  else {
-    if($('progressDialog').open)$('progressDialog').close();
-    if(toggle.disabled)toggle.setAttribute('aria-label',$('practiceProgressCounts').textContent);
-  }
+  $('roundMeter').hidden=false;
+  renderRound(detail,runtime.recognitionSession,!!runtime.smartRestore);
   $('practiceSetupBtn').disabled = false;
   $('practiceSetupBtn').title = 'Session options';
   $('practiceBackBtn').title = 'Back';
@@ -530,7 +473,7 @@ function syncPracticeDock() {
 async function startIntegratedPractice(mode, returnView = 'practice', guidedSpec = null) {
   if (!window.LanguageDeckPractice) throw Error('The integrated practice engine did not initialise.');
   runtime.PRACTICE_RETURN_VIEW = returnView;
-  runtime.PRACTICE_PROGRESS_VIEW = 'deck';
+  
   runtime.ACTIVE_PRACTICE_MODE = mode;
   runtime.PRACTICE_PENDING_OPTIONS = null;
   $('browseShell').classList.add('hidden');
