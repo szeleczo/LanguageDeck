@@ -1,4 +1,12 @@
-# LanguageDeck 5.2.0 – Practice
+# LanguageDeck 5.2.2 – Progress
+
+One mark per answer, grouped by five. Blue: correct. Amber: missed. Green: a previously missed card answered correctly in the same direction during this session. Tap to inspect the round, session and long-term progress. No database changes.
+
+# LanguageDeck 5.2.1 – Word Recognition
+
+The top meter counts all answers in groups of 20, including retries. Tap to see coverage for the current gate or deck in the selected direction. Session scores span rounds. The stable threshold and schedule are unchanged.
+
+## LanguageDeck 5.2.0 – Practice
 
 A csomag a 4.5.26 webalkalmazásból készült. A korábbi offline fájllista szerinti alkalmazás külön ZIP-ben található; nem Git-előzmény és nem személyes mentés.
 

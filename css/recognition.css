@@ -68,3 +68,40 @@ html.recognition-practice-active #legacyPracticeRoot #recognitionPrompt{margin:8
 html.recognition-practice-active #legacyPracticeRoot .recognition-options{gap:8px}
 }
 
+#roundMeter[hidden]{display:none!important}
+#roundMeter{display:grid;flex:none;gap:7px;width:100%;margin:0;padding:9px max(14px,calc((100% - 620px)/2));background:var(--surface);color:var(--text);font:inherit;font-variant-numeric:tabular-nums;border:0;border-bottom:1px solid var(--line);border-radius:0;text-align:left;box-shadow:none}
+#roundMeter:focus-visible,#progressDialog button:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+#roundMeter:active{background:var(--accent2)}
+.meterTop,.meterSub,.breakLine,.vocabHeading,#progressDialog form{display:flex;align-items:center;justify-content:space-between;gap:7px}
+.meterTop{font-size:13px;font-weight:650;line-height:18px}
+.meterTop strong{letter-spacing:-.02em}
+#roundCount{color:var(--accent);font-weight:800}
+#roundResult{margin-left:auto}
+.meterTop svg,.meterSub,.vocabHeading span{color:var(--muted)}
+.meterSub{font-size:11.5px;line-height:14px;font-weight:550}
+#roundCells{display:grid;grid-template-columns:repeat(20,1fr);gap:3px}
+#roundCells i,.breakLine i{height:9px;border-radius:3px;display:block;background:var(--line)}
+#roundCells i:nth-child(5n+1):not(:first-child){margin-left:3px}
+#roundCells .next{box-shadow:inset 0 0 0 1.5px var(--accent);background:var(--accent2)}
+#roundCells .hit,.breakLine .hit{background:var(--accent)}
+#roundCells .recovered,.breakLine .recovered{background:var(--good);border-radius:10px}
+#roundCells .miss,.breakLine .miss{background:repeating-linear-gradient(120deg,#f3ad45 0 3px,#ac6418 3px 5px)}
+#progressDialog{width:min(390px,94vw);padding:0 20px 16px;max-height:85dvh;border:1px solid var(--line);border-radius:24px;color:var(--text);background:var(--surface);box-shadow:var(--shadow);overflow:auto;overscroll-behavior:contain}
+#progressDialog::backdrop{background:rgb(8 19 41 / .45);backdrop-filter:blur(4px)}
+#progressDialog form{position:sticky;top:0;background:var(--surface);padding:10px 0;border-bottom:1px solid var(--line)}
+#progressDialog button{border:0;border-radius:50%;width:40px;height:40px;background:var(--surface2);color:var(--text);font-size:21px}
+#progressDialog h2{margin:0;font-size:18px;letter-spacing:-.03em}
+#progressDialog h3{font-size:13px;margin:17px 0 6px;color:var(--accent)}
+.breakLine,.vocabLine{font-size:13px;line-height:1.35;padding:4px 0;font-variant-numeric:tabular-nums}
+.breakLine i{display:inline-block;width:14px;margin-right:6px}
+#progressDialog p,#wordProgress details{font-size:12px;line-height:1.5;color:var(--muted);margin:8px 0 0}
+.vocabHeading{font-size:13px;padding:12px 0 6px;border-top:1px solid var(--line)}
+.vocabLine{display:grid;grid-template-columns:minmax(0,9em) minmax(32px,1fr) 4ch;align-items:center;gap:10px;font-size:12px}
+.vocabLine b{text-align:right}
+#progressDialog progress,.vocabLine progress{display:block;width:100%;min-width:0;height:7px;appearance:none;border:none;background:var(--line);border-radius:99px;overflow:hidden}
+progress::-webkit-progress-bar{background:var(--line)}
+progress::-webkit-progress-value{background:var(--accent);border-radius:99px}
+progress::-moz-progress-bar{background:var(--accent);border-radius:99px}
+@media(max-height:600px){#roundMeter{gap:4px;padding-block:4px}.meterSub{display:none}}
+@media(max-width:355px){.meterTop{font-size:11px;gap:4px}#roundCells{gap:2px}}
+@media(prefers-reduced-motion:reduce){.integrated-practice-progress .practice-progress-segment,.integrated-practice-progress .practice-progress-depth,.integrated-gate-strip .gate-progress-fill{transition:none}}

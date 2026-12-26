@@ -21,7 +21,8 @@ import { DB } from "./core/database.js";
 import { lockPortraitOrientation, updateVh } from "./ui/device.js";
 import { checkEmptyState, endGuidedPractice, ensureIntegratedDefault, init, restartIntegratedPractice, startCatalogPractice } from "./practice/session.js";
 import { applyPendingProgressTransfers, applyProgressSyncState } from "./core/progress.js";
-import { ldQuizSafeEnglish } from "./engine/recognition.js";
+import {choiceProgress} from './engine/learning.js';
+import { ldRecognitionMode, ldQuizSafeEnglish } from "./engine/recognition.js";
 import { setSupportsStudyMode } from "./core/catalog.js";
 import { buildPracticeDiagnostics } from "./core/diagnostics.js";
 
@@ -283,6 +284,7 @@ Object.defineProperty(statusEl, "textContent", function () {
 runtime.orderViewportFitFrame = 0;
 runtime.sentenceViewportFitFrame = 0;
 document.addEventListener("keydown", async event => {
+  if($("progressDialog").open)return;
   if (event.key === "Escape") {
     if (settingsModal.classList.contains("active")) {
       panel_closeSettings();
@@ -895,8 +897,9 @@ window.LanguageDeckPractice = {
     if (runtime.currentSetName === "__all__" && (runtime.currentGame === "grammar" || runtime.currentGame === "sentences")) all = all.filter(r => setSupportsStudyMode(r.set_name, runtime.currentGame, runtime.currentDeck));
     const useGateSize = runtime.currentGame === "words" ? runtime.gateSize : Math.min(runtime.gateSize, 50);
     const scopeRows = runtime.gateEnabled ? fetchGateRows(all, runtime.currentGateIndex, useGateSize) : all;
-    const progress = runtime.guidedPractice ? guidedProgressForRows(scopeRows, runtime.guidedPractice) : computeProgress(scopeRows),
-      deckProgress = runtime.guidedPractice ? guidedProgressForRows(all, runtime.guidedPractice) : computeProgress(all),
+    const recognition=runtime.currentGame==='words' && ldRecognitionMode(runtime.wordMode);
+    const measure=rows=>recognition?choiceProgress(rows,runtime.recognitionDirection==='english_to_target'):runtime.guidedPractice?guidedProgressForRows(rows,runtime.guidedPractice):computeProgress(rows);
+    const progress=measure(scopeRows), deckProgress=measure(all),
       now = nowIso();
     return {
       ...currentPracticeStateDetail(),
@@ -904,7 +907,7 @@ window.LanguageDeckPractice = {
       pendingAtOpen,
       deckTotal: all.length,
       deckMastered: deckProgress.mastered,
-      deckDue: all.filter(r => r.next_due != null && r.next_due <= now).length,
+      deckDue: recognition ? deckProgress.due : all.filter(r => r.next_due != null && r.next_due <= now).length,
       deckNew: all.filter(r => r.next_due == null).length,
       wrongMarked: all.filter(r => Math.max(r.learning_pressure | 0, r.article_pressure | 0) > 0).length,
       totalGates: runtime.totalGates,
@@ -927,3 +930,11 @@ window.LanguageDeckPractice = {
   }
 };
 runtime.transferTail = Promise.resolve();
+$('roundMeter').onclick=()=>{
+  $('progressDialog').showModal();
+  syncRecognitionAdvance();
+};
+$('progressDialog').addEventListener('close',()=>{
+  syncRecognitionAdvance();
+  if(!$('roundMeter').hidden)$('roundMeter').focus({preventScroll:true});
+});

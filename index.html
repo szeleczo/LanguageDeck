@@ -21,7 +21,7 @@
 <section class="view on" id="practiceView"><h1>Practice</h1>
 <section class="practice-domain-card" id="smartPanel">
 <button type="button" id="smartStart">Smart Practice</button>
-<p>4 choices · All installed word decks, including Core 3000</p>
+<p>Word Recognition · All installed word decks, including Core 3000</p>
 <div id="wordProgress" aria-live="polite"></div>
 </section>
 <div class="practice-library loading" id="practiceLibrary">Loading decks…</div></section></main>
@@ -82,6 +82,15 @@
     <button class="icon" id="practiceSetupBtn" aria-label="Session options" title="Session options"><svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"></path><circle cx="8" cy="6" r="1.5" fill="currentColor"></circle><circle cx="15" cy="12" r="1.5" fill="currentColor"></circle><circle cx="12" cy="18" r="1.5" fill="currentColor"></circle></svg></button>
     <button class="icon" id="practiceSettingsBtn" aria-label="App settings" title="App settings">⚙</button>
   </header>
+  <button type="button" id="roundMeter" hidden aria-haspopup="dialog" aria-controls="progressDialog">
+    <span class="meterTop"><strong id="roundName"></strong><span id="roundCount"></span><span id="roundResult"></span><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>
+    <span id="roundCells" aria-hidden="true"></span>
+    <span class="meterSub"><span id="roundHint"></span><span id="roundStable"></span></span>
+  </button>
+  <dialog id="progressDialog" aria-labelledby="progressTitle">
+    <form method="dialog"><h2 id="progressTitle">Word Recognition</h2><button aria-label="Close progress" autofocus>×</button></form>
+    <div id="progressBreakdown"></div>
+  </dialog>
   <div class="integrated-practice-progress" id="practiceProgressStrip" aria-live="polite">
     <strong id="practiceProgressScope">Loading…</strong>
     <span class="practice-progress-counts" id="practiceProgressCounts">Reading practice progress…</span>
@@ -282,10 +291,11 @@
 <div class="modal-card">
 <div class="modal-title" id="gateDetailTitle">Gate details</div>
 <div class="gate-detail-row"><span class="label">Progress</span><span class="value" id="gdProgress">—</span></div>
-<div class="gate-detail-row"><span class="label">Mastered</span><span class="value" id="gdMastered">—</span></div>
+<div class="gate-detail-row"><span class="label" id="gdMasteredLabel">Mastered</span><span class="value" id="gdMastered">—</span></div>
 <div class="gate-detail-row"><span class="label">New</span><span class="value" id="gdNew">—</span></div>
 <div class="gate-detail-row"><span class="label">Due</span><span class="value" id="gdDue">—</span></div>
 <div class="gate-detail-row"><span class="label">Unlock at</span><span class="value">85%</span></div>
+<p id="gdRecognitionNote" hidden>Stable in this direction: two correct answers at least 24 hours apart without a miss.</p>
 <div class="modal-section-title">Jump to gate</div>
 <select id="gateSelect"></select>
 <!-- Hidden legacy elements kept so existing JS code paths still work without errors -->
@@ -330,7 +340,7 @@
 <div class="modal-backdrop" id="settingsModal">
 <div class="modal-card wide">
 <div class="modal-title">Settings</div>
-<div class="meta" id="appBuildLabel">Build 5.2.0</div>
+<div class="meta" id="appBuildLabel">Build 5.2.2</div>
 <details class="settings-section relocated" data-utility-section="game">
 <summary>Game</summary>
 <div class="settings-section-body">
@@ -391,7 +401,7 @@
 <div class="relocated">
 <label for="modeSelect">Word mode</label>
 <select id="modeSelect">
-<option value="recognition">4 choices</option>
+<option value="recognition">Word Recognition</option>
 <option selected="" value="match">Matching</option>
 <option value="typing">Typing</option>
 <option value="progressive">Adaptive missing letters</option>

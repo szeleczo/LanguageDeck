@@ -1,4 +1,4 @@
-const CACHE_VERSION="languagedeck-5.2.0";
+const CACHE_VERSION="languagedeck-5.2.2";
 const APP_SHELL=[
   "./",
   "./icon-192.png",

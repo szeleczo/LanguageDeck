@@ -132,7 +132,7 @@ function currentPracticeStateDetail() {
     sentences: "Sentences",
     text: "Text"
   };
-  const modeLabel = modeLabels[runtime.currentGame] || "Words";
+  const modeLabel = runtime.currentGame==="words" && recognitionActive() ? "Word Recognition" : modeLabels[runtime.currentGame] || "Words";
   const effectiveWordMode = adaptiveWordEngineActive() ? "progressive" : runtime.wordMode;
   const variant = runtime.currentGame === "words" ? variantLabels[effectiveWordMode] || effectiveWordMode : runtime.currentGame === "text" ? variantLabels[runtime.textGoal] || "Reading" : variantLabels[runtime.sentenceMode] || runtime.sentenceMode;
   const setText = runtime.currentSetName === "__all__" ? runtime.currentGame === "grammar" ? "All grammar decks" : runtime.currentGame === "sentences" ? "All sentence decks" : "All decks" : runtime.currentSetName;
@@ -208,7 +208,7 @@ function renderSessionDirectionControl() {
     select.dataset.directionType = signature;
   }
   select.value = recognition ? runtime.recognitionDirection === "english_to_target" ? "english_first" : "target_first" : runtime.columnOrder;
-  hint.textContent = recognition ? "Choose which language is shown and which language you answer in." : "Choose the order of the two matching columns.";
+  hint.textContent = recognition ? "Choose which language is shown and which language you answer in." + (runtime.currentGame==="words" ? " Tap the round bar for your session and stable words. Blue means correct, striped amber means missed, and green means correct after a miss." : "") : "Choose the order of the two matching columns.";
 }
 function changeSessionDirection(value) {
   if (!["english_first", "target_first"].includes(value)) return;
@@ -298,7 +298,7 @@ function updateModeSummary() {
     sentences: "Sentences",
     text: "Text"
   };
-  const modeLabel = modeLabels[runtime.currentGame] || "Words";
+  const modeLabel = runtime.currentGame==="words" && recognitionActive() ? "Word Recognition" : modeLabels[runtime.currentGame] || "Words";
   const effectiveWordMode = adaptiveWordEngineActive() ? "progressive" : runtime.wordMode;
   const variant = runtime.currentGame === "words" ? variantLabels[effectiveWordMode] || effectiveWordMode : runtime.currentGame === "text" ? variantLabels[runtime.textGoal] || "Reading" : variantLabels[runtime.sentenceMode] || runtime.sentenceMode;
   const setText = runtime.currentSetName === "__all__" ? runtime.currentGame === "grammar" ? "All grammar decks" : runtime.currentGame === "sentences" ? "All sentence decks" : "All decks" : runtime.currentSetName;
@@ -438,7 +438,7 @@ function renderQuickSheet() {
       label: "Adaptive"
     }, {
       value: "recognition",
-      label: "4 choices"
+      label: "Word Recognition"
     }], runtime.wordMode, async v => {
       setSelectAndFire(modeSelect, v);
       renderQuickSheet();
@@ -709,11 +709,13 @@ async function refreshGateInfo() {
   const nextGateReady = !runtime.guidedPractice && runtime.gateEnabled && progress.is_complete && runtime.currentGateIndex < runtime.totalGates - 1;
   const remaining = Math.max(0, progress.total - progress.mastered);
   gateLabel.textContent = runtime.guidedPractice ? "Chapter Study" : runtime.gateEnabled ? `Gate ${runtime.totalGates === 0 ? 0 : runtime.currentGateIndex + 1} / ${runtime.totalGates}${runtime.gateContinuationMode ? " · Review" : nextGateReady ? " · Ready" : ""}` : "All items";
-  gateProgressText.textContent = `${progress.percent}%`;
+  gateProgressText.textContent = choices ? `${progress.percent}% stable` : `${progress.percent}%`;
+  $("gdMasteredLabel").textContent=choices?"Stable":"Mastered";
+  $("gdRecognitionNote").hidden=!choices;
   gateStatsText.textContent = choices ? "Stable recognition: "+progress.stable+" / "+progress.total : `Mastered: ${progress.mastered} / ${progress.total}`;
   gateMetaText.textContent = choices?"Two correct answers at least 24 h apart · "+progress.due+" due": runtime.guidedPractice ? `Guided target: ${runtime.guidedPractice.target} · the phase ends at 100%` : `New: ${progress.new} · Due: ${progress.due} · Unlock at 85% · Streak threshold: 2`;
   gateProgressFill.style.width = `${progress.percent}%`;
-  gateExpandBtn.title = nextGateReady ? `Next gate is open. ${progress.mastered} of ${progress.total} learned.` : `${progress.mastered} of ${progress.total} learned; ${remaining} remaining.`;
+  gateExpandBtn.title = choices ? `${progress.stable} of ${progress.total} stable in this direction. Show gate details.` : nextGateReady ? `Next gate is open. ${progress.mastered} of ${progress.total} learned.` : `${progress.mastered} of ${progress.total} learned; ${remaining} remaining.`;
   gateExpandBtn.setAttribute("aria-label", gateExpandBtn.title);
   gateDetailTitle.textContent = runtime.gateEnabled ? `Gate ${runtime.totalGates === 0 ? 0 : runtime.currentGateIndex + 1} of ${runtime.totalGates}` : "All items";
   gdProgress.textContent = `${progress.percent}%`;

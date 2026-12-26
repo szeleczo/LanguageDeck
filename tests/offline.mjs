@@ -10,7 +10,7 @@ const cache={
 };
 vm.runInNewContext(fs.readFileSync('sw.js','utf8'),{
  self:{registration:{scope},location:new URL(scope),clients:{claim(){}},addEventListener:(k,fn)=>handlers[k]=fn,skipWaiting(){}},
- caches:{open:async()=>cache,keys:async()=>['foreign','languagedeck-4-5-26','languagedeck-5.2.0'],delete:async k=>deleted.push(k)},
+ caches:{open:async()=>cache,keys:async()=>['foreign','languagedeck-4-5-26','languagedeck-5.2.2'],delete:async k=>deleted.push(k)},
  fetch:async()=>{throw Error('offline')},URL,Response,Promise
 });
 for(const k of ['install','activate'])await new Promise((ok,fail)=>handlers[k]({waitUntil:p=>p.then(ok,fail)}));
@@ -21,7 +21,7 @@ async function get(path,mode='cors'){
 }
 const expected=fs.readdirSync('js',{recursive:true}).filter(f=>f.endsWith('.js')).map(f=>'js/'+f);
 for(const f of new Set([...expected,...[...stored.keys()].filter(f=>f!==scope).map(f=>f.slice(scope.length))])){
- assert.deepEqual(await get(f+'?v=5.2.0'),fs.readFileSync(f),f);
+ assert.deepEqual(await get(f+'?v=5.2.2'),fs.readFileSync(f),f);
 }
 assert.deepEqual(await get('./?lang=de','navigate'),fs.readFileSync('index.html'));
 console.log('Offline cache simulation OK:',stored.size,'URLs');

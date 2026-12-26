@@ -323,7 +323,7 @@ async function startPracticeUtility(tool) {
   await startIntegratedPractice('words', 'practice');
   await window.LanguageDeckPractice?.openUtility?.(tool, LANG);
 }
-import {refreshProgress} from './progress.js';
+import {refreshProgress,renderRound} from './progress.js';
 async function renderPracticeLibrary() {
   const host = $('practiceLibrary');
   if (!host) return;
@@ -346,7 +346,7 @@ async function renderPracticeLibrary() {
   };
   refreshProgress();
   window.addEventListener('languagedeck:progress-imported',refreshProgress);
-  host.innerHTML = `<section><div class="practice-domain-head"><h2>Practice decks</h2><span></span></div><div class="standalone-grid">${packages.map(p => `<article class="practice-domain-card"><h3>${esc(p.title)}</h3><p>${esc(p.description || 'Independent practice package.')}</p><div class="practice-domain-meta">${esc(p.level || 'All levels')}</div><div class="practice-domain-actions">${(p.actions || []).map((a, i) => `<button class="${i === 0 ? 'primary-action' : ''}" data-catalog-package="${esc(p.id)}" data-catalog-action="${i}" data-catalog-language="${esc(LANG)}">${esc(a.label || practiceModeLabel(a.mode))}</button>`).join('')}</div></article>`).join('')}</div></section><section><div class="practice-domain-head"><h2>My library</h2><span>device tools</span></div><article class="practice-domain-card"><h3>Personal decks and progress</h3><p>Import your own material, manage installed decks, or keep two open LanguageDeck devices in live sync.</p><div class="practice-tools"><button class="practice-tool" data-practice-tool="import"><b>Import</b><span>CSV word or sentence deck</span></button><button class="practice-tool" data-practice-tool="manage"><b>Installed decks</b><span>Review and remove local deck copies</span></button><button class="practice-tool" data-practice-tool="sync"><b>Live sync</b><span>Pair two open devices with QR and sync progress while connected</span></button></div></article></section>`;
+  host.innerHTML = `<section><div class="practice-domain-head"><h2>Practice decks</h2><span></span></div><div class="standalone-grid">${packages.map(p => `<article class="practice-domain-card"><h3>${esc(p.title)}</h3><p>${esc(p.description || 'Independent practice package.')}</p><div class="practice-domain-meta">${esc(p.level || 'All levels')}</div><div class="practice-domain-actions">${(p.actions || []).map((a, i) => `<button class="${i === 0 ? 'primary-action' : ''}" data-catalog-package="${esc(p.id)}" data-catalog-action="${i}" data-catalog-language="${esc(LANG)}">${esc(a.mode==='words' && a.variant==='recognition' ? 'Word Recognition' : a.label || practiceModeLabel(a.mode))}</button>`).join('')}</div></article>`).join('')}</div></section><section><div class="practice-domain-head"><h2>My library</h2><span>device tools</span></div><article class="practice-domain-card"><h3>Personal decks and progress</h3><p>Import your own material, manage installed decks, or keep two open LanguageDeck devices in live sync.</p><div class="practice-tools"><button class="practice-tool" data-practice-tool="import"><b>Import</b><span>CSV word or sentence deck</span></button><button class="practice-tool" data-practice-tool="manage"><b>Installed decks</b><span>Review and remove local deck copies</span></button><button class="practice-tool" data-practice-tool="sync"><b>Live sync</b><span>Pair two open devices with QR and sync progress while connected</span></button></div></article></section>`;
   host.querySelectorAll('[data-catalog-package]').forEach(b => b.onclick = () => {
     const p = packages.find(x => x.id === b.dataset.catalogPackage),
       a = p?.actions?.[+b.dataset.catalogAction];
@@ -400,9 +400,10 @@ function updatePracticeShell(detail = {}) {
 
 
     languageLabel = detail.languageLabel || detail.deck?.toUpperCase() || '';
+  const recognition = mode === 'words' && ldRecognitionMode(detail.wordMode);
   const canShowSession = mode === 'words' && !ldRecognitionMode(detail.wordMode);
   if (!canShowSession) runtime.PRACTICE_PROGRESS_VIEW = 'deck';
-  $('practiceStudyTitle').textContent = [practiceModeLabel(mode), detail.variant].filter(Boolean).join(' · ');
+  $('practiceStudyTitle').textContent = recognition ? 'Word Recognition' : [practiceModeLabel(mode), detail.variant].filter(Boolean).join(' · ');
   $('practiceStudySub').textContent = detail.guided ? detail.guidedLabel || [languageLabel, detail.setName].filter(Boolean).join(' · ') : [languageLabel, detail.setName].filter(Boolean).join(' · ') || ('Standalone deck');
   $('integratedPracticeSettingsLabel').textContent = `${languageLabel ? languageLabel + ' · ' : ''}${practiceModeLabel(mode)}${detail.setName ? ' · ' + detail.setName : ''}`;
   const stable = Math.max(0, p.stable ?? p.mastered ?? 0),
@@ -426,10 +427,7 @@ function updatePracticeShell(detail = {}) {
     gateReady = detail.gateEnabled !== false && !!p.is_complete && (detail.gateIndex || 0) < Math.max(0, (detail.totalGates || 0) - 1);
   $('practiceProgressScope').textContent = sessionView ? 'This session' : detail.guided ? 'Learning goal' : detail.gateEnabled === false ? 'Whole table' : `Gate ${(detail.gateIndex || 0) + 1}/${detail.totalGates || 0}${gateReady ? ' · ready' : ''}`;
   $('practiceProgressCounts').textContent = sessionView ? `${Math.min(sessionGoal, sessionProgressTotal)}/${sessionGoal} useful · ${sessionAdvanced} advanced · ${sessionReinforced} reinforced` : detail.guided ? `${p.mastered || 0} / ${p.total || 0} mastered` : detail.gateEnabled === false ? `${p.new || 0} new · ${depthPercent}% depth · ${stable} stable` : `${p.new || 0} new · ${depthPercent}% depth · ${gateReady ? 'next block open' : `${remaining} to learn`}`;
-  if(mode==='words'&&ldRecognitionMode(detail.wordMode)){
-    if(runtime.smartRestore)$('practiceProgressScope').textContent='Smart';
-    $('practiceProgressCounts').textContent=(p.total-p.new)+' seen · '+stable+' stable';
-  }
+
   const score = $('practiceProgressScore');
   score.textContent = `${detail.scoreOk || 0} ✓ · ${detail.scoreKo || 0} ✗`;
   score.title = canShowSession ? `${sessionAdvanced} answers moved learning forward; ${sessionReinforced} reinforced already learned material.` : '';
@@ -458,6 +456,13 @@ function updatePracticeShell(detail = {}) {
   toggle.disabled = !canShowSession;
   toggle.setAttribute('aria-label', sessionView ? 'Show deck progress' : 'Show session progress');
   toggle.title = canShowSession ? sessionView ? 'Session goal: useful correct answers. Tap for deck progress.' : `Stable ${stable} · recall ${recall} · learned ${learned} · first success ${learning} · met ${met} · new ${p.new || 0}. Tap for session progress.` : 'Progress';
+  $('practiceProgressStrip').classList.toggle('hidden',recognition);
+  $('roundMeter').hidden=!recognition;
+  if(recognition)renderRound(detail,runtime.recognitionSession,!!runtime.smartRestore);
+  else {
+    if($('progressDialog').open)$('progressDialog').close();
+    if(toggle.disabled)toggle.setAttribute('aria-label',$('practiceProgressCounts').textContent);
+  }
   $('practiceSetupBtn').disabled = false;
   $('practiceSetupBtn').title = 'Session options';
   $('practiceBackBtn').title = 'Back';

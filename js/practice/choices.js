@@ -20,14 +20,14 @@ function recognitionDirectionLabel(reverse = runtime.recognitionDirection === "e
   return reverse ? `EN → ${target}` : `${target} → EN`;
 }
 function recognitionVariantLabel() {
-  return `4 choices · ${recognitionDirectionLabel()}`;
+  return runtime.currentGame==="words" ? recognitionDirectionLabel() : `4 choices · ${recognitionDirectionLabel()}`;
 }
 function cancelRecognitionAdvance() {
   if (runtime.recognitionAdvanceTimer !== null) clearTimeout(runtime.recognitionAdvanceTimer);
   runtime.recognitionAdvanceTimer = null;
 }
 function recognitionSurfaceAvailable() {
-  return recognitionActive() && !document.hidden && document.documentElement.classList.contains("integrated-practice-active") && !$("practiceStudyHost").classList.contains("hidden") && !document.querySelector(".modal-backdrop.active,.sheet-backdrop:not(.hidden)");
+  return recognitionActive() && !document.hidden && document.documentElement.classList.contains("integrated-practice-active") && !$("progressDialog").open && !$("practiceStudyHost").classList.contains("hidden") && !document.querySelector(".modal-backdrop.active,.sheet-backdrop:not(.hidden)");
 }
 function syncRecognitionAdvance() {
   const session = runtime.recognitionSession;
@@ -99,6 +99,7 @@ async function loadRecognition() {
     queue: [],
     retries: [],
     answered: 0,
+    round: [], pendingMistakes: new Set(),
     recent: [],
     current: null,
     locked: false,
@@ -199,6 +200,13 @@ async function answerRecognition(index, session = runtime.recognitionSession, ex
       button.lastElementChild.textContent += " ✗";
     }
   });
+  if(session.kind==='words'){
+    if(session.answered%20===0)session.round=[];
+    const key=track(reverse)+':'+question.entry.row.id;
+    const recovered=correct && session.pendingMistakes.delete(key);
+    if(!correct)session.pendingMistakes.add(key);
+    session.round.push(!correct?'miss':recovered?'recovered':'hit');
+  }
   session.answered++;
   if (correct) runtime.correctCount++;else {
     runtime.wrongCount++;
