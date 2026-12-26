@@ -30,21 +30,40 @@
       "asdfghjklöä",
       "yxcvbnmß"
     ],
-    "punctuation": ["'", "’", "-"]
+    "punctuation": [
+      "'",
+      "’",
+      "-"
+    ]
   },
   "articleParsing": {
     "mode": "separate-leading-article",
     "nounStartsUppercase": true
   },
   "csv": {
-    "targetHeaders": ["target", "german", "de", "deutsch", "translation", "answer"],
-    "exampleTargetHeaders": ["example_target", "example_de", "german_example"]
+    "targetHeaders": [
+      "target",
+      "german",
+      "de",
+      "deutsch",
+      "translation",
+      "answer"
+    ],
+    "exampleTargetHeaders": [
+      "example_target",
+      "example_de",
+      "german_example"
+    ]
   },
   "contentTypeSynonyms": {
-    "sentences": ["sätze", "saetze"],
-    "words": ["wörter", "woerter"]
+    "sentences": [
+      "sätze",
+      "saetze"
+    ],
+    "words": [
+      "wörter",
+      "woerter"
+    ]
   },
-  "capabilities": {
-    "grammarCurriculum": "grammar/curriculum-v4.json"
-  }
+  "capabilities": {}
 }

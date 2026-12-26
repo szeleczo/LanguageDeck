@@ -48,42 +48,6 @@
     "file": "de/words/combined-flashcards.csv"
   },
   {
-    "name": "Grammar Sentences — Learning",
-    "deck": "de",
-    "type": "sentences",
-    "mode": "grammar",
-    "compatibleModes": [
-      "grammar",
-      "sentences"
-    ],
-    "practiceModes": [
-      "choice",
-      "order",
-      "typing",
-      "progressive"
-    ],
-    "id": "de-grammar-learning",
-    "file": "de/grammar/grammar-sentences-learning.csv"
-  },
-  {
-    "name": "Sentence Patterns",
-    "deck": "de",
-    "type": "sentences",
-    "mode": "grammar",
-    "compatibleModes": [
-      "grammar",
-      "sentences"
-    ],
-    "practiceModes": [
-      "choice",
-      "order",
-      "typing",
-      "progressive"
-    ],
-    "id": "de-sentence-patterns",
-    "file": "de/grammar/sentence-patterns.csv"
-  },
-  {
     "name": "Sentence Builder",
     "deck": "de",
     "type": "sentences",

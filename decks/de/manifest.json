@@ -14,6 +14,12 @@
       ],
       "actions": [
         {
+          "label": "Words · 4 choices",
+          "deckId": "de-core-3000",
+          "mode": "words",
+          "variant": "recognition"
+        },
+        {
           "label": "Word Match",
           "deckId": "de-core-3000",
           "mode": "words",
@@ -48,12 +54,6 @@
           "deckId": "de-3000-sentences",
           "mode": "sentences",
           "variant": "typing"
-        },
-        {
-          "label": "Words · 4 choices",
-          "deckId": "de-core-3000",
-          "mode": "words",
-          "variant": "recognition"
         },
         {
           "label": "Sentences / phrases · 4 choices",
@@ -75,6 +75,12 @@
       ],
       "actions": [
         {
+          "label": "Words · 4 choices",
+          "deckId": "de-hooks",
+          "mode": "words",
+          "variant": "recognition"
+        },
+        {
           "label": "Word Match",
           "deckId": "de-hooks",
           "mode": "words",
@@ -111,12 +117,6 @@
           "variant": "typing"
         },
         {
-          "label": "Words · 4 choices",
-          "deckId": "de-hooks",
-          "mode": "words",
-          "variant": "recognition"
-        },
-        {
           "label": "Sentences / phrases · 4 choices",
           "deckId": "de-hooks-sentences",
           "mode": "sentences",
@@ -135,6 +135,12 @@
       ],
       "actions": [
         {
+          "label": "Words · 4 choices",
+          "deckId": "de-combined-flashcards",
+          "mode": "words",
+          "variant": "recognition"
+        },
+        {
           "label": "Word Match",
           "deckId": "de-combined-flashcards",
           "mode": "words",
@@ -151,55 +157,6 @@
           "deckId": "de-combined-flashcards",
           "mode": "words",
           "variant": "typing"
-        },
-        {
-          "label": "Words · 4 choices",
-          "deckId": "de-combined-flashcards",
-          "mode": "words",
-          "variant": "recognition"
-        }
-      ]
-    },
-    {
-      "id": "de-pack-grammar-lab",
-      "kind": "standalone",
-      "title": "Grammar Sentence Lab",
-      "description": "Independent grammar sentences and reusable sentence patterns.",
-      "level": "A1–B2",
-      "deckIds": [
-        "de-grammar-learning",
-        "de-sentence-patterns"
-      ],
-      "actions": [
-        {
-          "label": "Choose",
-          "deckId": "de-grammar-learning",
-          "mode": "grammar",
-          "variant": "choice"
-        },
-        {
-          "label": "Reorder",
-          "deckId": "de-grammar-learning",
-          "mode": "grammar",
-          "variant": "order"
-        },
-        {
-          "label": "Adaptive",
-          "deckId": "de-grammar-learning",
-          "mode": "grammar",
-          "variant": "progressive"
-        },
-        {
-          "label": "Type",
-          "deckId": "de-grammar-learning",
-          "mode": "grammar",
-          "variant": "typing"
-        },
-        {
-          "label": "Patterns",
-          "deckId": "de-sentence-patterns",
-          "mode": "grammar",
-          "variant": "order"
         }
       ]
     },
@@ -247,7 +204,6 @@
     }
   ],
   "lexicon": "lexicon.csv",
-  "patterns": "patterns.csv",
   "decks": [
     {
       "id": "de-core-3000",
@@ -308,48 +264,6 @@
         "B2"
       ],
       "schema": "word"
-    },
-    {
-      "id": "de-grammar-learning",
-      "name": "Grammar Sentences — Learning",
-      "file": "grammar/grammar-sentences-learning.csv",
-      "primaryMode": "grammar",
-      "compatibleModes": [
-        "grammar",
-        "sentences"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive"
-      ],
-      "level": [
-        "A1",
-        "B2"
-      ],
-      "schema": "sentence"
-    },
-    {
-      "id": "de-sentence-patterns",
-      "name": "Sentence Patterns",
-      "file": "grammar/sentence-patterns.csv",
-      "primaryMode": "grammar",
-      "compatibleModes": [
-        "grammar",
-        "sentences"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive"
-      ],
-      "level": [
-        "A1",
-        "B2"
-      ],
-      "schema": "sentence"
     },
     {
       "id": "de-sentence-builder",
@@ -413,423 +327,6 @@
         "B2"
       ],
       "schema": "sentence"
-    },
-    {
-      "id": "de-baker-nebel-01",
-      "name": "Der Mann im Nebel",
-      "title": "Der Mann im Nebel",
-      "subtitle": "Baker Street Launchpad · A0.1",
-      "folder": "stories/baker-street-launchpad/ch01",
-      "engine": "story-study",
-      "primaryMode": "text",
-      "compatibleModes": [
-        "text"
-      ],
-      "practiceModes": [
-        "story-study"
-      ],
-      "level": [
-        "A0.1"
-      ],
-      "schema": "text-v2",
-      "storyId": "de-story-baker-street-launchpad",
-      "chapterOrder": 1,
-      "chapterCount": 3
-    },
-    {
-      "id": "de-baker-brief-02",
-      "name": "Der Brief ohne Namen",
-      "title": "Der Brief ohne Namen",
-      "subtitle": "Baker Street Launchpad · A0.2",
-      "folder": "stories/baker-street-launchpad/ch02",
-      "engine": "story-study",
-      "primaryMode": "text",
-      "compatibleModes": [
-        "text"
-      ],
-      "practiceModes": [
-        "story-study"
-      ],
-      "level": [
-        "A0.2"
-      ],
-      "schema": "text-v2",
-      "storyId": "de-story-baker-street-launchpad",
-      "chapterOrder": 2,
-      "chapterCount": 3
-    },
-    {
-      "id": "de-baker-hof-03",
-      "name": "Die Tür im Hof",
-      "title": "Die Tür im Hof",
-      "subtitle": "Baker Street Launchpad · A0.3",
-      "folder": "stories/baker-street-launchpad/ch03",
-      "engine": "story-study",
-      "primaryMode": "text",
-      "compatibleModes": [
-        "text"
-      ],
-      "practiceModes": [
-        "story-study"
-      ],
-      "level": [
-        "A0.3"
-      ],
-      "schema": "text-v2",
-      "storyId": "de-story-baker-street-launchpad",
-      "chapterOrder": 3,
-      "chapterCount": 3
-    },
-    {
-      "id": "de-holmes-bohemia-ch01-words",
-      "name": "Ein Skandal · Teil 1 · Wörter",
-      "file": "stories/ein-skandal-in-boehmen/ch01/words.csv",
-      "primaryMode": "words",
-      "compatibleModes": [
-        "words"
-      ],
-      "practiceModes": [
-        "match",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "A1"
-      ],
-      "schema": "word",
-      "courseId": "de-course-ein-skandal-in-boehmen",
-      "storyId": "de-story-ein-skandal-in-boehmen",
-      "chapterId": "ch01"
-    },
-    {
-      "id": "de-holmes-bohemia-ch01-sentences",
-      "name": "Ein Skandal · Teil 1 · Sätze",
-      "file": "stories/ein-skandal-in-boehmen/ch01/sentences.csv",
-      "primaryMode": "sentences",
-      "compatibleModes": [
-        "sentences",
-        "grammar"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "A1"
-      ],
-      "schema": "sentence",
-      "courseId": "de-course-ein-skandal-in-boehmen",
-      "storyId": "de-story-ein-skandal-in-boehmen",
-      "chapterId": "ch01"
-    },
-    {
-      "id": "de-holmes-bohemia-ch02-words",
-      "name": "Ein Skandal · Teil 2 · Wörter",
-      "file": "stories/ein-skandal-in-boehmen/ch02/words.csv",
-      "primaryMode": "words",
-      "compatibleModes": [
-        "words"
-      ],
-      "practiceModes": [
-        "match",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "A1"
-      ],
-      "schema": "word",
-      "courseId": "de-course-ein-skandal-in-boehmen",
-      "storyId": "de-story-ein-skandal-in-boehmen",
-      "chapterId": "ch02"
-    },
-    {
-      "id": "de-holmes-bohemia-ch02-sentences",
-      "name": "Ein Skandal · Teil 2 · Sätze",
-      "file": "stories/ein-skandal-in-boehmen/ch02/sentences.csv",
-      "primaryMode": "sentences",
-      "compatibleModes": [
-        "sentences",
-        "grammar"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "A1"
-      ],
-      "schema": "sentence",
-      "courseId": "de-course-ein-skandal-in-boehmen",
-      "storyId": "de-story-ein-skandal-in-boehmen",
-      "chapterId": "ch02"
-    },
-    {
-      "id": "de-holmes-bohemia-ch03-words",
-      "name": "Ein Skandal · Teil 3 · Wörter",
-      "file": "stories/ein-skandal-in-boehmen/ch03/words.csv",
-      "primaryMode": "words",
-      "compatibleModes": [
-        "words"
-      ],
-      "practiceModes": [
-        "match",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "A1"
-      ],
-      "schema": "word",
-      "courseId": "de-course-ein-skandal-in-boehmen",
-      "storyId": "de-story-ein-skandal-in-boehmen",
-      "chapterId": "ch03"
-    },
-    {
-      "id": "de-holmes-bohemia-ch03-sentences",
-      "name": "Ein Skandal · Teil 3 · Sätze",
-      "file": "stories/ein-skandal-in-boehmen/ch03/sentences.csv",
-      "primaryMode": "sentences",
-      "compatibleModes": [
-        "sentences",
-        "grammar"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "A1"
-      ],
-      "schema": "sentence",
-      "courseId": "de-course-ein-skandal-in-boehmen",
-      "storyId": "de-story-ein-skandal-in-boehmen",
-      "chapterId": "ch03"
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch01",
-      "name": "Ein Skandal Extended · Teil 1",
-      "title": "Teil I · Der geheimnisvolle Besucher",
-      "subtitle": "Vollständige Fassung",
-      "folder": "stories/ein-skandal-in-boehmen-extended/ch01",
-      "engine": "story-study",
-      "primaryMode": "text",
-      "compatibleModes": [
-        "text"
-      ],
-      "practiceModes": [
-        "story-study"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "text-v2",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterOrder": 1,
-      "chapterCount": 3
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch01-words",
-      "name": "Ein Skandal Extended · Teil 1 · Wörter",
-      "file": "stories/ein-skandal-in-boehmen-extended/ch01/words.csv",
-      "primaryMode": "words",
-      "compatibleModes": [
-        "words"
-      ],
-      "practiceModes": [
-        "match",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "word",
-      "courseId": "de-course-ein-skandal-in-boehmen-extended",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterId": "ch01"
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch01-sentences",
-      "name": "Ein Skandal Extended · Teil 1 · Sätze",
-      "file": "stories/ein-skandal-in-boehmen-extended/ch01/sentences.csv",
-      "primaryMode": "sentences",
-      "compatibleModes": [
-        "sentences",
-        "grammar"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "sentence",
-      "courseId": "de-course-ein-skandal-in-boehmen-extended",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterId": "ch01"
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch02",
-      "name": "Ein Skandal Extended · Teil 2",
-      "title": "Teil II · Irene Adler",
-      "subtitle": "Vollständige Fassung",
-      "folder": "stories/ein-skandal-in-boehmen-extended/ch02",
-      "engine": "story-study",
-      "primaryMode": "text",
-      "compatibleModes": [
-        "text"
-      ],
-      "practiceModes": [
-        "story-study"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "text-v2",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterOrder": 2,
-      "chapterCount": 3
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch02-words",
-      "name": "Ein Skandal Extended · Teil 2 · Wörter",
-      "file": "stories/ein-skandal-in-boehmen-extended/ch02/words.csv",
-      "primaryMode": "words",
-      "compatibleModes": [
-        "words"
-      ],
-      "practiceModes": [
-        "match",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "word",
-      "courseId": "de-course-ein-skandal-in-boehmen-extended",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterId": "ch02"
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch02-sentences",
-      "name": "Ein Skandal Extended · Teil 2 · Sätze",
-      "file": "stories/ein-skandal-in-boehmen-extended/ch02/sentences.csv",
-      "primaryMode": "sentences",
-      "compatibleModes": [
-        "sentences",
-        "grammar"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "sentence",
-      "courseId": "de-course-ein-skandal-in-boehmen-extended",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterId": "ch02"
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch03",
-      "name": "Ein Skandal Extended · Teil 3",
-      "title": "Teil III · Die Frau",
-      "subtitle": "Vollständige Fassung",
-      "folder": "stories/ein-skandal-in-boehmen-extended/ch03",
-      "engine": "story-study",
-      "primaryMode": "text",
-      "compatibleModes": [
-        "text"
-      ],
-      "practiceModes": [
-        "story-study"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "text-v2",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterOrder": 3,
-      "chapterCount": 3
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch03-words",
-      "name": "Ein Skandal Extended · Teil 3 · Wörter",
-      "file": "stories/ein-skandal-in-boehmen-extended/ch03/words.csv",
-      "primaryMode": "words",
-      "compatibleModes": [
-        "words"
-      ],
-      "practiceModes": [
-        "match",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "word",
-      "courseId": "de-course-ein-skandal-in-boehmen-extended",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterId": "ch03"
-    },
-    {
-      "id": "de-holmes-bohemia-extended-ch03-sentences",
-      "name": "Ein Skandal Extended · Teil 3 · Sätze",
-      "file": "stories/ein-skandal-in-boehmen-extended/ch03/sentences.csv",
-      "primaryMode": "sentences",
-      "compatibleModes": [
-        "sentences",
-        "grammar"
-      ],
-      "practiceModes": [
-        "choice",
-        "order",
-        "typing",
-        "progressive",
-        "recognition"
-      ],
-      "level": [
-        "B2",
-        "C1"
-      ],
-      "schema": "sentence",
-      "courseId": "de-course-ein-skandal-in-boehmen-extended",
-      "storyId": "de-story-ein-skandal-in-boehmen-extended",
-      "chapterId": "ch03"
     }
   ]
 }

@@ -1,8 +1,8 @@
 {
   "name": "LanguageDeck",
   "short_name": "LanguageDeck",
-  "description": "Course-first language learning with whole stories, shared vocabulary, chapter preparation and free practice.",
-  "start_url": "./index.html#course",
+  "description": "Vocabulary and sentence practice with offline decks.",
+  "start_url": "./index.html#practice",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",

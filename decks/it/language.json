@@ -32,14 +32,29 @@
       "ó": "o",
       "ú": "u"
     },
-    "punctuation": ["'", "’", "-"]
+    "punctuation": [
+      "'",
+      "’",
+      "-"
+    ]
   },
   "articleParsing": {
     "mode": "none"
   },
   "csv": {
-    "targetHeaders": ["target", "italian", "it", "italiano", "translation", "answer"],
-    "exampleTargetHeaders": ["example_target", "example_it", "italian_example"]
+    "targetHeaders": [
+      "target",
+      "italian",
+      "it",
+      "italiano",
+      "translation",
+      "answer"
+    ],
+    "exampleTargetHeaders": [
+      "example_target",
+      "example_it",
+      "italian_example"
+    ]
   },
   "contentTypeSynonyms": {
     "sentences": [],

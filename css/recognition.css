@@ -1,0 +1,70 @@
+/* Four-choice recognition shares Book's calm choice layout with generous touch targets. */
+#legacyPracticeRoot .recognition-panel{width:100%;max-width:640px;margin:8px auto 0;padding:clamp(14px,3vw,24px);border:1px solid var(--border);border-radius:22px;background:var(--surface)}
+
+#legacyPracticeRoot .recognition-direction{font-size:12px;font-weight:800;color:var(--text-muted)}
+
+#legacyPracticeRoot #recognitionPrompt{font-family:var(--font-display);font-size:clamp(24px,5vw,36px);line-height:1.25;overflow-wrap:anywhere;margin:12px 0}
+
+#legacyPracticeRoot #recognitionPrompt:focus{outline:none}
+
+#legacyPracticeRoot #recognitionHelp,#legacyPracticeRoot #recognitionBoundary{font-size:12px;color:var(--text-muted);line-height:1.5;margin:12px 0}
+
+#legacyPracticeRoot .recognition-options{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-top:18px}
+
+#legacyPracticeRoot button.recognition-option{display:flex;align-items:center;gap:10px;min-width:0;min-height:64px;padding:15px 14px;text-align:left;white-space:normal;overflow-wrap:anywhere;font-size:16px;line-height:1.4;background:var(--surface-2);color:var(--text);border:2px solid var(--border-strong);border-radius:15px;transform:none;margin:0;box-shadow:none;touch-action:manipulation}
+
+#legacyPracticeRoot button.recognition-option:hover:not(:disabled){background:var(--primary-soft);border-color:var(--primary)}
+
+#legacyPracticeRoot button.recognition-option:disabled{opacity:1;cursor:default}
+
+#legacyPracticeRoot button.recognition-option:focus-visible,#legacyPracticeRoot #recognitionNext:focus-visible{outline:3px solid var(--primary);outline-offset:3px}
+
+#legacyPracticeRoot .recognition-number{flex:none;font-size:12px;font-weight:800;color:var(--text-muted)}
+
+#legacyPracticeRoot button.recognition-correct{background:var(--success-soft);border-color:var(--success);color:var(--text)}
+
+#legacyPracticeRoot button.recognition-wrong{background:var(--danger-soft);border-color:var(--danger);color:var(--text)}
+
+#legacyPracticeRoot #recognitionFeedback{min-height:24px;margin:12px 0 0;line-height:1.5;overflow-wrap:anywhere}
+
+#legacyPracticeRoot #recognitionNext{width:100%;min-height:52px;touch-action:manipulation}
+
+#legacyPracticeRoot #recognitionNext[hidden]{display:none!important}
+
+@media(max-width:600px){#legacyPracticeRoot #recognitionHelp{font-size:11px}
+#legacyPracticeRoot .recognition-panel{padding:16px}
+#legacyPracticeRoot .recognition-options{gap:10px}
+#legacyPracticeRoot button.recognition-option{min-height:64px}
+}
+
+@media(max-height:500px){#legacyPracticeRoot .recognition-panel{margin-top:0;padding:14px}
+#legacyPracticeRoot .recognition-options{margin-top:14px}
+#legacyPracticeRoot #recognitionPrompt{font-size:24px;margin:8px 0}
+}
+
+
+/* Anchor the answer stack above the viewport safe area; overflow remains scrollable. */
+html.integrated-practice-active.recognition-practice-active #legacyPracticeRoot>.main{display:flex!important;flex-direction:column!important;padding-bottom:max(12px,env(safe-area-inset-bottom))!important}
+
+html.recognition-practice-active #legacyPracticeRoot>.main>.play-meta{display:none!important}
+
+html.recognition-practice-active #legacyPracticeRoot .recognition-panel{display:flex;flex-direction:column;flex:1 0 auto;margin:0 auto;min-height:0}
+
+html.recognition-practice-active #legacyPracticeRoot #recognitionHelp{display:none}
+
+html.recognition-practice-active #legacyPracticeRoot #recognitionFeedback{min-height:0;margin:0;font-size:13px}
+
+html.recognition-practice-active #legacyPracticeRoot #recognitionFeedback:not(:empty){margin-top:8px}
+
+html.recognition-practice-active #legacyPracticeRoot .recognition-options{flex:0 0 auto;margin-top:auto;padding-top:14px}
+
+html.recognition-practice-active #integratedPracticeDock{display:none!important}
+
+@media(max-height:650px){html.recognition-practice-active #gatePanel{margin-top:3px;margin-bottom:3px}
+html.recognition-practice-active #gatePanel .gate-summary{min-height:44px;padding:6px 12px;gap:4px}
+html.recognition-practice-active #gatePanel .gate-nav{min-height:44px}
+html.recognition-practice-active #legacyPracticeRoot .recognition-panel{padding:12px}
+html.recognition-practice-active #legacyPracticeRoot #recognitionPrompt{margin:8px 0}
+html.recognition-practice-active #legacyPracticeRoot .recognition-options{gap:8px}
+}
+

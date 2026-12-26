@@ -1,0 +1,290 @@
+.integrated-practice-host{position:fixed;inset:0;z-index:125;background:var(--bg);color:var(--text);display:flex;flex-direction:column;overflow:hidden;padding:env(safe-area-inset-top) env(safe-area-inset-right) 0 env(safe-area-inset-left)}
+
+.integrated-study-header{flex:0 0 58px;height:58px;display:grid;grid-template-columns:42px minmax(0,1fr) auto auto;gap:7px;align-items:center;padding:7px 11px;background:var(--surface);border-bottom:1px solid var(--line)}
+
+.integrated-study-header .icon{width:40px;height:40px}
+.integrated-study-heading{min-width:0}
+.practice-command-pill{appearance:none;width:100%;min-width:0;min-height:40px;margin:0;padding:5px 11px 5px 13px;border:1px solid var(--line);border-radius:999px;background:var(--surface2);color:var(--text);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px;text-align:left;cursor:pointer;box-shadow:none}
+.practice-command-pill:hover{border-color:var(--strong);background:color-mix(in srgb,var(--surface2) 86%,var(--accent2))}
+.practice-command-pill:active{transform:none;box-shadow:none}
+.practice-command-copy{display:block;min-width:0}
+.integrated-study-heading b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.integrated-study-heading .practice-command-copy>span{display:block;color:var(--muted);font-size:10.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.practice-command-caret{display:block;color:var(--muted);font-size:13px;line-height:1}
+.practice-command-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+@media(max-width:560px){.integrated-study-header{grid-template-columns:40px minmax(0,1fr) 40px 40px;padding-inline:8px;gap:5px}
+.practice-command-pill{padding:4px 9px}
+.integrated-study-heading b{font-size:11.5px}
+.integrated-study-heading .practice-command-copy>span{font-size:9.5px}
+}
+.integrated-practice-progress{flex:0 0 40px;min-height:40px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:8px;padding:4px 12px;background:var(--surface);border-bottom:1px solid var(--line);font-size:10px;color:var(--muted)}
+.integrated-practice-progress strong{color:var(--text);font-size:10px;white-space:nowrap}
+.integrated-practice-progress .practice-progress-counts{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.integrated-practice-progress .practice-progress-score{font-weight:850;white-space:nowrap}
+.integrated-practice-progress .practice-progress-mini{grid-column:1/-1;position:relative;display:flex;align-items:flex-start;width:100%;height:9px;min-height:9px;margin:0;padding:0 0 3px;border:0;border-radius:999px;background:var(--surface2)!important;overflow:hidden;cursor:pointer;appearance:none}
+.integrated-practice-progress .practice-progress-segment{display:block;height:6px;width:0;flex:0 0 auto;transition:width .18s ease}
+.integrated-practice-progress .practice-progress-stable{background:#315be8}
+.integrated-practice-progress .practice-progress-recall{background:#5579ee}
+.integrated-practice-progress .practice-progress-learned{background:#60a5fa}
+.integrated-practice-progress .practice-progress-learning{background:#7dd3fc}
+.integrated-practice-progress .practice-progress-met{background:#bae6fd}
+.integrated-practice-progress .practice-progress-depth{position:absolute;left:0;bottom:0;height:2px;width:0;background:#315be8;transition:width .18s ease}
+.integrated-practice-progress .practice-progress-score.progress-earned{animation:progressEarned .42s ease-out;color:var(--good)}
+
+@keyframes progressEarned{0%{transform:scale(1)}
+45%{transform:scale(1.08)}
+100%{transform:scale(1)}
+}
+
+#legacyPracticeRoot{position:relative;flex:1 1 auto;min-height:0;display:flex;flex-direction:column;background:var(--bg);color:var(--text);overflow:hidden;--integrated-dock-h:64px}
+
+#legacyPracticeRoot>.appbar,#legacyPracticeRoot>#installBanner,#legacyPracticeRoot>#iosInstallBanner{display:none!important}
+
+#legacyPracticeRoot>.main{width:min(940px,100%)!important;max-width:940px!important;flex:1 1 auto!important;min-height:0!important;margin:0 auto!important;padding:10px 14px calc(var(--integrated-dock-h) + 16px + env(safe-area-inset-bottom))!important;overflow-y:auto!important;overflow-x:hidden!important}
+
+@media (pointer:coarse) and (hover:none) and (max-width:600px) and (max-aspect-ratio:13/10){
+  html.integrated-practice-active[data-match-pairs="4"] #legacyPracticeRoot #wordMatchContainer:not(.hidden){padding-top:clamp(64px,10vh,112px)}
+
+}
+
+#legacyPracticeRoot .context-strip{display:none!important}
+#legacyPracticeRoot .play-meta{margin:0 2px 7px!important}
+#legacyPracticeRoot .game-area-spacer{display:none!important}
+#legacyPracticeRoot #textModeContainer{display:none!important}
+
+.integrated-practice-dock{position:absolute;z-index:90;left:0;right:0;bottom:0;height:calc(var(--integrated-dock-h) + env(safe-area-inset-bottom));min-height:calc(var(--integrated-dock-h) + env(safe-area-inset-bottom));padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:color-mix(in srgb,var(--surface) 96%,transparent);border-top:1px solid var(--line);backdrop-filter:blur(16px);display:flex;align-items:stretch;gap:8px}
+
+#practiceDockPortal{display:none!important}
+.integrated-dock-fallback{flex:1 1 auto;display:flex;align-items:center;justify-content:space-between;gap:10px;padding-left:5px}
+.integrated-dock-fallback span{font-size:12px;color:var(--muted)}
+
+/* 4.5.6: one Study chrome on desktop and mobile. Wide screens centre the
+   same mobile controls instead of switching to a separate landscape shell. */
+@media (min-width:761px){
+  .integrated-study-header{grid-template-columns:40px minmax(320px,600px) 40px 40px;justify-content:center;gap:5px;padding:7px 10px}
+
+  .practice-command-pill{padding:4px 9px}
+
+  .integrated-study-heading b{font-size:11.5px}
+
+  .integrated-study-heading .practice-command-copy>span{font-size:9.5px}
+
+  .integrated-practice-progress{padding-left:max(12px,calc((100% - 720px)/2));padding-right:max(12px,calc((100% - 720px)/2))}
+
+}
+
+.integrated-gate-strip{flex:0 0 auto;width:min(640px,calc(100% - 20px));margin:10px auto 7px;display:flex;align-items:stretch;gap:6px}
+
+.integrated-gate-strip[hidden],.integrated-gate-strip.gate-disabled{display:none!important}
+
+.integrated-gate-strip .gate-nav{flex:0 0 auto;width:40px;min-height:56px;padding:0;background:var(--surface)!important;color:var(--muted)!important;border:2px solid var(--line)!important;border-bottom-width:4px!important;border-radius:14px;font-size:22px;font-weight:700;cursor:pointer}
+
+.integrated-gate-strip .gate-nav:hover:not(:disabled){background:var(--surface2)!important;color:var(--text)!important}
+
+.integrated-gate-strip .gate-nav:disabled{opacity:.3;cursor:not-allowed}
+
+.integrated-gate-strip .gate-nav:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px!important;margin-bottom:2px}
+
+.integrated-gate-strip .gate-summary{flex:1 1 auto;display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:8px;padding:10px 16px;background:var(--surface)!important;border:2px solid var(--line)!important;border-bottom-width:4px!important;border-radius:14px;cursor:pointer;text-align:left;min-height:56px;color:var(--text)!important;font-weight:500}
+
+.integrated-gate-strip .gate-summary:hover:not(:disabled){background:var(--surface2)!important}
+
+.integrated-gate-strip .gate-summary:active:not(:disabled){transform:translateY(2px);border-bottom-width:2px!important;margin-bottom:2px}
+
+.integrated-gate-strip .gate-summary-text{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px;color:var(--muted)}
+
+.integrated-gate-strip .gate-summary-text strong{color:var(--text);font-family:var(--display);font-weight:800}
+
+.integrated-gate-strip .gate-pct{font-family:var(--display);font-variant-numeric:tabular-nums;font-weight:800;color:var(--accent)}
+
+.integrated-gate-strip .gate-progress-bar{height:4px;background:var(--surface2);border-radius:2px;overflow:hidden}
+
+.integrated-gate-strip .gate-progress-fill{height:100%;width:0;background:linear-gradient(90deg,var(--accent),#60a5fa);transition:width .5s ease}
+
+@media(max-width:560px){.integrated-gate-strip{width:calc(100% - 20px);margin-top:8px;margin-bottom:5px}
+.integrated-gate-strip .gate-nav{min-height:48px}
+.integrated-gate-strip .gate-summary{min-height:48px;padding:8px 12px;gap:6px}
+}
+
+
+ .live-sync-intro{font-size:12px;color:var(--text-muted);line-height:1.5;margin-bottom:12px}
+
+.live-sync-panel{margin:12px 0;padding:12px;border:1px solid color-mix(in srgb,var(--accent) 32%,var(--line));border-radius:14px;background:color-mix(in srgb,var(--accent) 5%,var(--surface2))}
+
+.live-sync-panel h3{margin:0 0 4px;font-size:13px}
+.live-sync-panel p{margin:0;color:var(--muted);font-size:11px;line-height:1.45}
+
+.live-sync-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.live-sync-actions button{min-height:46px}
+
+.live-sync-status,.live-sync-pair-status{margin-top:8px;min-height:17px;font-size:11px;line-height:1.4;color:var(--text-faint)}
+.live-sync-status.connected{color:var(--success);font-weight:700}
+.live-sync-status.connecting{color:var(--accent);font-weight:650}
+
+@media(max-width:560px){.live-sync-actions{grid-template-columns:1fr}
+}
+
+/* 4.5.21: Live sync is a global utility, not a child of the hidden Practice host.
+   The modal nodes are portalled to <body> on first use so they open immediately
+   from Course/Book/Practice on both desktop and mobile. */
+.live-sync-global-modal{
+  --bg:var(--ld-bg);--surface:var(--ld-surface);--surface-2:var(--ld-surface2);
+  --border:var(--ld-line);--border-strong:var(--ld-strong);--text:var(--ld-text);
+  --text-muted:var(--ld-muted);--text-faint:var(--ld-faint);--primary:var(--ld-accent);
+  --primary-hover:color-mix(in srgb,var(--ld-accent) 84%,var(--ld-ink));
+  --primary-deep:color-mix(in srgb,var(--ld-accent) 72%,var(--ld-ink));
+  --success:var(--ld-good);--danger:var(--ld-danger);--shadow-lg:var(--ld-shadow);
+  --radius-md:var(--ld-button-radius);--radius-lg:var(--ld-card-radius);--tap:var(--ld-button-height);
+  --font-sans:var(--ld-font);--font-display:var(--ld-font);
+  position:fixed;inset:0;background:rgba(15,23,42,.55);backdrop-filter:blur(3px);
+  -webkit-backdrop-filter:blur(3px);display:none;align-items:center;justify-content:center;
+  z-index:420;padding:16px;color:var(--text);font-family:var(--font-sans);
+}
+
+.live-sync-global-modal.active{display:flex}
+
+.live-sync-global-modal .modal-card{background:var(--surface);border-radius:var(--radius-lg);padding:22px;width:100%;max-width:380px;max-height:88vh;overflow-y:auto;box-shadow:var(--shadow-lg);border:1px solid var(--border)}
+
+.live-sync-global-modal .modal-title{font-family:var(--font-display);font-size:20px;font-weight:800;margin:0 0 14px;letter-spacing:-.01em}
+
+.live-sync-global-modal .settings-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+
+.live-sync-global-modal .settings-actions button{flex:1 1 calc(50% - 4px)}
+
+.live-sync-global-modal .settings-actions .close-btn{flex:1 1 100%}
+
+.live-sync-global-modal button:not(.icon-btn){font:inherit;cursor:pointer;background:var(--primary);color:#fff;border:2px solid transparent;border-bottom:4px solid var(--primary-deep);border-radius:var(--radius-md);padding:10px 16px;min-height:var(--tap);font-weight:700;letter-spacing:.01em;transition:background-color .15s ease,border-color .15s ease,transform .06s ease,opacity .15s ease}
+
+.live-sync-global-modal button:not(.icon-btn):hover:not(:disabled){background:var(--primary-hover)}
+
+.live-sync-global-modal button:not(.icon-btn):active:not(:disabled){transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}
+
+.live-sync-global-modal button:disabled{opacity:.4;cursor:not-allowed}
+
+.live-sync-global-modal button.ghost{background:transparent;color:var(--text-muted);border:2px solid var(--border);border-bottom:4px solid var(--border)}
+
+.live-sync-global-modal button.ghost:hover:not(:disabled){background:var(--surface-2);color:var(--text);border-color:var(--border-strong)}
+
+.live-sync-global-modal button.secondary{background:var(--surface-2);color:var(--text);border:2px solid var(--border);border-bottom:4px solid var(--border-strong)}
+
+.live-sync-global-modal button.secondary:hover:not(:disabled){background:var(--border)}
+
+.live-sync-global-modal .hidden{display:none!important}
+
+#legacyPracticeRoot .modal-card.qr-transfer-card,.live-sync-global-modal .modal-card.qr-transfer-card{box-sizing:border-box;width:min(620px,calc(100vw - 32px));max-width:620px;max-height:min(780px,calc(100dvh - 32px));overflow-y:auto;overflow-x:hidden}
+
+.qr-transfer-card>*{min-width:0}
+
+.qr-transfer-stage{display:grid;place-items:center;gap:10px;margin:12px 0;min-width:0;width:100%}
+.qr-transfer-visual{box-sizing:border-box;display:grid;place-items:center;width:min(520px,100%);max-width:100%;aspect-ratio:1/1;padding:10px;border-radius:12px;background:#fff;box-shadow:0 6px 24px rgba(15,23,42,.08);overflow:hidden}
+.qr-transfer-visual svg{display:block;width:100%;height:100%;max-width:100%;max-height:100%;background:#fff}
+
+@media(max-width:560px){#legacyPracticeRoot .modal-card.qr-transfer-card,.live-sync-global-modal .modal-card.qr-transfer-card{width:calc(100vw - 20px);max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);padding:18px}
+.qr-transfer-visual{width:100%;padding:8px}
+}
+
+.qr-transfer-frame{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;text-align:center}
+.qr-transfer-frame strong{color:var(--text)}
+
+.qr-camera-wrap{position:relative;width:100%;aspect-ratio:4/3;overflow:hidden;border-radius:16px;background:#0b1020;margin:12px 0}
+.qr-camera-wrap video{width:100%;height:100%;object-fit:cover}
+.qr-camera-target{position:absolute;inset:14%;border:2px solid rgba(255,255,255,.9);border-radius:16px;box-shadow:0 0 0 999px rgba(0,0,0,.23);pointer-events:none}
+.qr-transfer-note{font-size:11px;line-height:1.45;color:var(--muted)}
+
+
+#legacyPracticeRoot .typing-actions.practice-actions,#legacyPracticeRoot .sentence-actions.practice-actions{position:fixed!important;left:max(10px,env(safe-area-inset-left))!important;right:max(10px,env(safe-area-inset-right))!important;bottom:max(8px,env(safe-area-inset-bottom))!important;z-index:94!important;width:auto!important;max-width:720px!important;min-height:48px!important;margin:0 auto!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;backdrop-filter:none!important;display:flex!important;gap:7px!important;order:initial!important}
+
+#legacyPracticeRoot .typing-actions.practice-actions button,#legacyPracticeRoot .sentence-actions.practice-actions button{min-height:var(--tap)!important;height:var(--tap)!important;margin:0!important;flex:1 1 auto!important;border-radius:var(--radius-md)!important}
+
+#legacyPracticeRoot .sentence-result:not(:empty){position:static!important;inset:auto!important;max-width:none!important;width:auto!important;margin:7px 0!important;box-shadow:none!important;pointer-events:auto!important}
+
+html.integrated-practice-active #legacyPracticeRoot .inline-keypad:not(.hidden){bottom:calc(64px + env(safe-area-inset-bottom) + 8px)!important;z-index:86!important}
+
+/* v3.0 Match is a speed task, not a physical-button simulation. Keep the
+   selection/error colour feedback but remove every press displacement and
+   transition that makes rapid tap-tap pairing feel sticky. */
+#legacyPracticeRoot #wordMatchContainer .card,
+#legacyPracticeRoot #wordMatchContainer .card:active:not(.disabled):not(.correct){
+  transform:none!important;
+  margin-bottom:0!important;
+  transition:none!important;
+}
+
+#legacyPracticeRoot #wordMatchContainer .card:active:not(.disabled):not(.correct){border-bottom-width:var(--ld-match-border-bottom,3px)!important}
+
+@media (pointer:coarse) and (hover:none) and (max-aspect-ratio:13/10){#legacyPracticeRoot #wordMatchContainer .card,#legacyPracticeRoot #wordMatchContainer .card:active:not(.disabled):not(.correct){--ld-match-border-bottom:4px;transform:none!important;margin-bottom:0!important;transition:none!important;border-bottom-width:4px!important}
+}
+
+html.integrated-practice-active #legacyPracticeRoot .typing-panel,html.integrated-practice-active #legacyPracticeRoot .sentence-panel{padding-bottom:12px!important;margin-bottom:0!important}
+
+html.integrated-practice-active #legacyPracticeRoot .typing-panel,html.integrated-practice-active #legacyPracticeRoot .sentence-panel{border-radius:var(--radius-lg)!important}
+
+html.integrated-practice-active #settingsBackdrop{z-index:260!important}
+
+html.integrated-practice-active body{overflow:hidden!important}
+
+#legacyPracticeRoot .modal-backdrop{z-index:180!important}
+
+@media (pointer:coarse) and (hover:none) and (min-aspect-ratio:13/10){
+  .integrated-study-header{height:50px;flex-basis:50px;padding-top:4px;padding-bottom:4px}
+
+  .integrated-practice-progress{flex-basis:36px;min-height:36px;padding:3px 12px 2px;grid-template-rows:minmax(13px,auto) 7px}
+
+  .integrated-practice-progress .practice-progress-mini{display:flex;height:7px;min-height:7px;padding-bottom:2px}
+
+  .integrated-practice-progress .practice-progress-segment{height:5px}
+
+  #legacyPracticeRoot>.main{padding-top:5px!important}
+
+  .integrated-practice-dock{--integrated-dock-h:58px}
+
+}
+
+
+    /* Delivery 2: learning help is part of document flow, never a popover. */
+    #legacyPracticeRoot .learning-tools,
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools,
+    #legacyPracticeRoot .typing-panel .learning-tools{
+      position:static !important; top:auto !important; right:auto !important; z-index:auto !important;
+      display:flex !important; flex-wrap:wrap !important; justify-content:flex-end !important; align-items:center !important;
+      width:100% !important; max-width:none !important; margin:6px 0 !important; padding:0 !important; gap:6px !important;
+    }
+
+    #legacyPracticeRoot .learning-tools.hidden,
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools.hidden,
+    #legacyPracticeRoot .typing-panel .learning-tools.hidden{display:none !important}
+
+    #legacyPracticeRoot .learning-panel,
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .learning-panel,
+    #legacyPracticeRoot .typing-panel .learning-tools .learning-panel{
+      position:static !important; top:auto !important; right:auto !important;
+      width:100% !important; max-height:none !important; overflow:visible !important; flex:0 0 100% !important;
+      margin:6px 0 0 !important; padding:10px 12px !important; box-shadow:none !important;
+      backdrop-filter:none !important; -webkit-backdrop-filter:none !important;
+    }
+
+    #legacyPracticeRoot .sentence-panel .sentence-english,
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-english,
+    #legacyPracticeRoot .typing-panel .typing-word{padding-right:0 !important}
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-english{order:1}
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools{order:2}
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-help{order:3}
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-meta{order:4}
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-target{order:5}
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank{order:6}
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-result{order:7}
+
+    #legacyPracticeRoot .typing-panel:has(.learning-panel:not(.hidden)),
+    #legacyPracticeRoot .sentence-panel:has(.learning-panel:not(.hidden)){
+      height:auto !important; min-height:100% !important; overflow:visible !important;
+    }
+
+
+

@@ -1,0 +1,3631 @@
+
+    /* ---------- Reset ---------- */
+    #legacyPracticeRoot *, #legacyPracticeRoot *::before, #legacyPracticeRoot *::after{ box-sizing: border-box; }
+
+
+    #legacyPracticeRoot{
+      /* Unified token bridge: the practice engines inherit the Course shell's visual system. */
+      --bg: var(--ld-bg);
+      --surface: var(--ld-surface);
+      --surface-2: var(--ld-surface2);
+      --border: var(--ld-line);
+      --border-strong: var(--ld-strong);
+      --text: var(--ld-text);
+      --text-muted: var(--ld-muted);
+      --text-faint: var(--ld-faint);
+      --primary: var(--ld-accent);
+      --primary-hover: color-mix(in srgb, var(--ld-accent) 84%, var(--ld-ink));
+      --primary-soft: var(--ld-accent2);
+      --primary-deep: color-mix(in srgb, var(--ld-accent) 72%, var(--ld-ink));
+      --success: var(--ld-good);
+      --success-soft: var(--ld-good2);
+      --danger: var(--ld-danger);
+      --danger-soft: color-mix(in srgb, var(--ld-danger) 15%, var(--ld-surface));
+      --warning: var(--ld-warn);
+      --warning-soft: var(--ld-warn2);
+      --shadow-sm: 0 1px 2px color-mix(in srgb, var(--ld-ink) 5%, transparent);
+      --shadow-md: 0 4px 12px color-mix(in srgb, var(--ld-ink) 7%, transparent);
+      --shadow-lg: var(--ld-shadow);
+      --radius-sm: 12px;
+      --radius-md: var(--ld-button-radius);
+      --radius-lg: var(--ld-card-radius);
+      --legacy-card-padding: var(--ld-card-padding);
+      --tap: var(--ld-button-height);
+      --font-sans: var(--ld-font);
+      --font-display: var(--ld-font);
+    }
+
+
+    /* Theme colours inherit from the Course shell through the token bridge above. */
+
+    html.integrated-practice-active, #legacyPracticeRoot{
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      overscroll-behavior-y: none;
+    }
+
+
+    #legacyPracticeRoot{
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      min-height: var(--vh, 100vh);
+      display: flex;
+      flex-direction: column;
+    }
+
+
+    /* ---------- Sticky app bar ---------- */
+    #legacyPracticeRoot .appbar{
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(248, 250, 252, 0.85);
+      backdrop-filter: saturate(180%) blur(12px);
+      -webkit-backdrop-filter: saturate(180%) blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    @media (prefers-color-scheme: dark){
+      html.integrated-practice-active:not([data-theme="light"]) #legacyPracticeRoot .appbar{ background: rgba(11, 17, 32, 0.85); }
+
+    }
+
+    html.integrated-practice-active[data-theme="dark"] #legacyPracticeRoot .appbar{ background: rgba(11, 17, 32, 0.85); }
+
+    #legacyPracticeRoot .appbar-inner{
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    #legacyPracticeRoot .brand{
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      font-family: var(--font-display);
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    #legacyPracticeRoot .brand svg{ width: 26px; height: 26px; display: block; flex: none; }
+
+    #legacyPracticeRoot .brand .brand-name{ line-height: 1; }
+
+    #legacyPracticeRoot .brand .brand-name b{ color: var(--text); }
+
+    #legacyPracticeRoot .brand .brand-name span{ color: var(--text-muted); font-weight: 700; }
+
+    #legacyPracticeRoot .appbar-actions{ display: flex; gap: 4px; }
+
+    #legacyPracticeRoot .brand-link{color:inherit;text-decoration:none}
+#legacyPracticeRoot .brand-context{display:block;margin-top:2px;font-family:var(--font-sans);font-size:9px;line-height:1;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted)}
+
+#legacyPracticeRoot .icon-btn{
+      width: 40px;
+      height: 40px;
+      min-height: 40px;
+      padding: 0;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    #legacyPracticeRoot .icon-btn:hover:not(:disabled){
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+    #legacyPracticeRoot .icon-btn:active:not(:disabled){ transform: scale(0.96); }
+
+    #legacyPracticeRoot .icon-btn svg{ width: 20px; height: 20px; }
+
+
+    /* Make the page a vertical flex container so the game-card area can be
+       pushed toward the bottom of the screen, where thumbs naturally reach. */
+    #legacyPracticeRoot .main{
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 16px 16px 100px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    /* Push everything below the gate strip toward the bottom of the viewport
+       on tall phone screens, so the cards land in the lower half where the
+       thumb can reach them comfortably. */
+    #legacyPracticeRoot .game-area-spacer{
+      flex: 1 1 0;
+      min-height: 8px;
+      max-height: 200px;
+    }
+
+    /* Sentence order mode is tap-speed sensitive. Do not push the whole
+       exercise too far down with the generic portrait spacer; keep enough
+       vertical room for the word bank and the under-bank action row. */
+    html.integrated-practice-active.order-practice-active #legacyPracticeRoot .game-area-spacer{
+      flex: 0 0 8px;
+      min-height: 8px;
+      max-height: 8px;
+    }
+
+    html.integrated-practice-active.order-practice-active #legacyPracticeRoot .main{
+      /* v79: keep the portrait practice surface inside the viewport.
+         The order actions/feedback are fixed overlays and the order layout
+         budgets for them; adding a large bottom padding here created a
+         scrollable page on phones. */
+      padding-bottom: calc(8px + env(safe-area-inset-bottom));
+    }
+
+
+    /* ---------- Buttons ---------- */
+    /* Duolingo-style "physical button" feel: thick bottom border that
+       collapses on press, mimicking a tactile button. Same trick as cards. */
+    #legacyPracticeRoot button:not(.icon-btn){
+      font: inherit;
+      cursor: pointer;
+      background: var(--primary);
+      color: #fff;
+      border: 2px solid transparent;
+      border-bottom: 4px solid var(--primary-deep);
+      border-radius: var(--radius-md);
+      padding: 10px 16px;
+      min-height: var(--tap);
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.06s ease, opacity 0.15s ease;
+    }
+
+    #legacyPracticeRoot button:not(.icon-btn):hover:not(:disabled){ background: var(--primary-hover); }
+
+    #legacyPracticeRoot button:not(.icon-btn):active:not(:disabled){
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      margin-bottom: 2px;
+    }
+
+    #legacyPracticeRoot button:disabled{ opacity: 0.4; cursor: not-allowed; }
+
+
+    #legacyPracticeRoot button.ghost{
+      background: transparent;
+      color: var(--text-muted);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border);
+    }
+
+    #legacyPracticeRoot button.ghost:hover:not(:disabled){
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
+    }
+
+
+    #legacyPracticeRoot button.secondary{
+      background: var(--surface-2);
+      color: var(--text);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-strong);
+    }
+
+    #legacyPracticeRoot button.secondary:hover:not(:disabled){ background: var(--border); }
+
+
+    #legacyPracticeRoot button.danger{
+      background: var(--danger);
+      border-bottom: 4px solid #7f1d1d;
+    }
+
+    #legacyPracticeRoot button.danger:hover:not(:disabled){ background: #991b1b; }
+
+
+    /* ---------- Inputs ---------- */
+    #legacyPracticeRoot input[type="text"], #legacyPracticeRoot input[type="url"], #legacyPracticeRoot select{
+      font: inherit;
+      font-size: 16px;
+      width: 100%;
+      padding: 10px 12px;
+      min-height: var(--tap);
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    #legacyPracticeRoot input[type="text"]:focus, #legacyPracticeRoot input[type="url"]:focus, #legacyPracticeRoot select:focus{
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    #legacyPracticeRoot input[type="file"]{
+      width: 100%;
+      padding: 10px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+
+
+    #legacyPracticeRoot label{
+      display: block;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+
+    /* ---------- Install banner ---------- */
+    #legacyPracticeRoot .install-banner{
+      display: none;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      background: var(--primary-soft);
+      color: var(--text);
+      border-radius: var(--radius-md);
+      margin-top: 12px;
+      margin-left: 16px;
+      margin-right: 16px;
+      font-size: 13px;
+      align-items: center;
+      gap: 8px;
+      justify-content: space-between;
+    }
+
+    #legacyPracticeRoot .install-banner.visible{ display: flex; }
+
+    #legacyPracticeRoot .install-banner button{ padding: 6px 12px; min-height: 36px; }
+
+
+    /* ---------- Context strip ---------- */
+    #legacyPracticeRoot .context-strip{
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    #legacyPracticeRoot .context-chip{
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 13px;
+      background: var(--surface);
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text-muted);
+      max-width: 100%;
+    }
+
+    /* The chip is now the primary entry point for switching what you study. */
+    #legacyPracticeRoot button.context-chip{
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+
+    #legacyPracticeRoot button.context-chip:hover{ border-color: var(--border-strong); background: var(--surface-2); }
+
+    #legacyPracticeRoot button.context-chip:active{ transform: translateY(1px); }
+
+    #legacyPracticeRoot .context-chip .chip-caret{ margin-left: 2px; color: var(--text-faint); flex: 0 0 auto; }
+
+    #legacyPracticeRoot .chip-language-badge{
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-deep);
+      font-family: var(--font-display);
+      font-weight: 900;
+      line-height: 1;
+      flex: 0 0 auto;
+    }
+
+    #legacyPracticeRoot .chip-main{
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+      min-width: 0;
+      line-height: 1.15;
+    }
+
+    #legacyPracticeRoot .chip-main strong{
+      display: block;
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 850;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: min(62vw, 520px);
+    }
+
+    #legacyPracticeRoot .chip-main small{
+      display: block;
+      color: var(--text-faint);
+      font-size: 11px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: min(62vw, 520px);
+    }
+
+
+    /* ---------- Quick-switch sheet ----------
+       Surfaces the first-order controls — language, what to study, how, and deck —
+       one tap from the context chip, instead of buried in Settings. */
+    #legacyPracticeRoot .qs-section{ margin-bottom: 16px; }
+
+    #legacyPracticeRoot .qs-section:last-child{ margin-bottom: 4px; }
+
+    #legacyPracticeRoot .qs-section.language-first{
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface-2);
+      margin-bottom: 18px;
+    }
+
+    #legacyPracticeRoot .qs-label{
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-faint);
+      margin-bottom: 8px;
+    }
+
+    #legacyPracticeRoot .segmented{
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    #legacyPracticeRoot .segmented button{
+      flex: 1 1 0;
+      min-width: 92px;
+      min-height: 46px;
+      padding: 10px 14px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 14px;
+      transition: border-color 0.12s ease, background 0.12s ease, color 0.12s ease;
+    }
+
+    #legacyPracticeRoot .segmented button:hover:not(.on){ background: var(--surface-2); }
+
+    /* Keep the selected ("on") states dark on hover too — the base
+       button:hover rule (higher specificity) would otherwise flip them blue. */
+    #legacyPracticeRoot .segmented button.on:hover:not(:disabled){ background: var(--text); }
+
+    #legacyPracticeRoot .qs-decklist .qs-deck.on:hover:not(:disabled){ background: var(--text); }
+
+    #legacyPracticeRoot .qs-lang button.on:hover:not(:disabled){ background: var(--surface); color: var(--text); }
+
+    #legacyPracticeRoot .segmented button.on{
+      border-color: var(--text);
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    #legacyPracticeRoot .qs-decklist{
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 34vh;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #legacyPracticeRoot .qs-decklist .qs-deck{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      width: 100%;
+      padding: 11px 13px;
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      color: var(--text);
+      font-weight: 600;
+      font-size: 15px;
+      text-align: left;
+    }
+
+    #legacyPracticeRoot .qs-decklist .qs-deck:hover:not(.on){ background: var(--surface-2); }
+
+    #legacyPracticeRoot .qs-decklist .qs-deck.on{
+      border-color: var(--text);
+      background: var(--text);
+      color: var(--surface);
+    }
+
+    #legacyPracticeRoot .qs-decklist .qs-deck .qs-check{ color: var(--text); font-weight: 800; opacity: 0; }
+
+    #legacyPracticeRoot .qs-decklist .qs-deck.on .qs-check{ color: var(--surface); opacity: 1; }
+
+    #legacyPracticeRoot .qs-lang{
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(132px, 1fr));
+      gap: 8px;
+      margin-top: 0;
+    }
+
+    #legacyPracticeRoot .qs-lang button{
+      width: 100%;
+      min-height: 58px;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      color: var(--text-muted);
+      font-weight: 700;
+      font-size: 13px;
+      padding: 9px 10px;
+      text-align: left;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    #legacyPracticeRoot .qs-lang button.on{ border-color: var(--text); color: var(--text); box-shadow: inset 0 0 0 1px var(--text); }
+
+    #legacyPracticeRoot .qs-lang-flag{ font-size: 24px; line-height: 1; }
+
+    #legacyPracticeRoot .qs-lang-copy{ display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+
+    #legacyPracticeRoot .qs-lang-copy strong{ font-family: var(--font-display); color: var(--text); font-size: 15px; }
+
+    #legacyPracticeRoot .qs-lang-copy small{ font-size: 11px; color: var(--text-faint); font-weight: 700; }
+
+    #legacyPracticeRoot .qs-note{ margin-top: 8px; font-size: 11px; color: var(--text-faint); line-height: 1.3; }
+
+    /* Controls relocated into the quick sheet / left as functional fallbacks. */
+    #legacyPracticeRoot .relocated{ display: none !important; }
+
+
+    /* ---------- Status & score ---------- */
+    #legacyPracticeRoot .play-meta{
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 0 4px;
+      margin-bottom: 12px;
+      min-height: 28px;
+    }
+
+    #legacyPracticeRoot .status-text{
+      font-size: 14px;
+      color: var(--text-muted);
+      flex: 1;
+      min-width: 0;
+    }
+
+    #legacyPracticeRoot .score-display{
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      font-size: 14px;
+      color: var(--text-faint);
+      white-space: nowrap;
+    }
+
+    #legacyPracticeRoot .score-display .ok{ color: var(--success); font-weight: 800; }
+
+    #legacyPracticeRoot .score-display .ko{ color: var(--danger); font-weight: 800; }
+
+
+    /* ---------- Gate strip (compact, tap to expand) ---------- */
+    /* These are <button> elements but visually plain "chip" surfaces, so we
+       neutralise the Duolingo button styling that the global rule applies. */
+    #legacyPracticeRoot .gate-strip{
+      display: flex;
+      align-items: stretch;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    #legacyPracticeRoot .gate-strip[hidden]{ display: none; }
+
+    #legacyPracticeRoot .gate-strip.gate-disabled{ display: none; }
+
+    #legacyPracticeRoot .gate-nav{
+      flex: 0 0 auto;
+      width: 40px;
+      min-height: 56px;
+      padding: 0;
+      background: var(--surface) !important;
+      color: var(--text-muted) !important;
+      border: 2px solid var(--border) !important;
+      border-bottom-width: 4px !important;
+      border-radius: 14px;
+      font-size: 22px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+
+    #legacyPracticeRoot .gate-nav:hover:not(:disabled){ background: var(--surface-2) !important; color: var(--text) !important; }
+
+    #legacyPracticeRoot .gate-nav:disabled{ opacity: 0.3; cursor: not-allowed; }
+
+    #legacyPracticeRoot .gate-nav:active:not(:disabled){
+      transform: translateY(2px);
+      border-bottom-width: 2px !important;
+      margin-bottom: 2px;
+    }
+
+    #legacyPracticeRoot .gate-summary{
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      background: var(--surface) !important;
+      border: 2px solid var(--border) !important;
+      border-bottom-width: 4px !important;
+      border-radius: 14px;
+      cursor: pointer;
+      text-align: left;
+      min-height: 56px;
+      color: var(--text) !important;
+      font-weight: 500;
+    }
+
+    #legacyPracticeRoot .gate-summary:hover:not(:disabled){ background: var(--surface-2) !important; }
+
+    #legacyPracticeRoot .gate-summary:active:not(:disabled){
+      transform: translateY(2px);
+      border-bottom-width: 2px !important;
+      margin-bottom: 2px;
+    }
+
+    #legacyPracticeRoot .gate-summary-text{
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    #legacyPracticeRoot .gate-summary-text strong{
+      color: var(--text);
+      font-family: var(--font-display);
+      font-weight: 800;
+    }
+
+    #legacyPracticeRoot .gate-pct{
+      font-family: var(--font-display);
+      font-variant-numeric: tabular-nums;
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    #legacyPracticeRoot .gate-progress-bar{
+      height: 4px;
+      background: var(--surface-2);
+      border-radius: 2px;
+      overflow: hidden;
+    }
+
+    #legacyPracticeRoot .gate-progress-fill{
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, var(--primary), #60a5fa);
+      transition: width 0.5s ease;
+    }
+
+
+    /* ---------- Game area: word match ---------- */
+    /* The match game uses a single 2-column grid: left and right "columns"
+       are wrappers with `display: contents` so cards become direct grid
+       items. We then place each card explicitly in column 1 or 2 with
+       grid-column, and the corresponding row index with grid-row.
+       This guarantees that the two cards in the same logical "row" share
+       the same height — even if one side has a long string — so the layout
+       never gets visually offset. */
+    #legacyPracticeRoot .game{
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-auto-rows: minmax(76px, auto);
+      gap: 10px;
+    }
+
+    #legacyPracticeRoot .column-flow{
+      display: contents;
+    }
+
+
+    /* ---------- Column ordering ----------
+       Cards have data-side="english" or "target". The HTML root carries
+       data-col-order which decides which side is on the left.
+       Default (data-col-order is missing or "english_first"): English left.
+       "target_first": target language on the left. */
+
+    /* PORTRAIT: cards go directly into the .game grid via display:contents,
+       so we just set grid-column based on the side. */
+    html.integrated-practice-active:not([data-col-order="target_first"]) #legacyPracticeRoot .card[data-side="english"]{ grid-column: 1; }
+
+    html.integrated-practice-active:not([data-col-order="target_first"]) #legacyPracticeRoot .card[data-side="target"]{ grid-column: 2; }
+
+    html.integrated-practice-active[data-col-order="target_first"] #legacyPracticeRoot      .card[data-side="english"]{ grid-column: 2; }
+
+    html.integrated-practice-active[data-col-order="target_first"] #legacyPracticeRoot      .card[data-side="target"]{ grid-column: 1; }
+
+
+    /* LANDSCAPE: the column swap is handled below via grid-column overrides
+       inside the landscape @media query (search for data-col-order there). */
+    /* ---------- Landscape layout ----------
+       Held-sideways phone: two card columns hug the LEFT and RIGHT edges
+       of the screen, with progress / status info centred between them.
+       Everything fits on screen — no scrolling. The page becomes a
+       3-column grid: [left cards][centre info][right cards].
+    */
+    @media (pointer:coarse) and (hover:none) and (min-aspect-ratio: 13/10){
+      /* Compact app bar */
+      #legacyPracticeRoot .appbar{
+        position: static;
+        flex: 0 0 auto;
+      }
+
+      #legacyPracticeRoot .appbar-inner{ padding: 4px 12px; }
+
+      #legacyPracticeRoot .icon-btn{ width: 36px; height: 36px; min-height: 36px; }
+
+      #legacyPracticeRoot .brand{ font-size: 18px; }
+
+
+      /* HARD-LOCK the viewport height so nothing can scroll.
+         We use --vh (set by JS to window.innerHeight) instead of 100dvh
+         because Chrome PWA on Android sometimes reports dvh values larger
+         than the actual visible area, causing the bottom of the page to be
+         clipped under the navigation bar. Setting --vh in JS guarantees
+         pixel-perfect alignment with the rendered viewport. */
+      html.integrated-practice-active, #legacyPracticeRoot{
+        height: var(--vh, 100dvh);
+        max-height: var(--vh, 100dvh);
+        overflow: hidden;
+      }
+
+      #legacyPracticeRoot{
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #legacyPracticeRoot .appbar{ flex: 0 0 auto; }
+
+      #legacyPracticeRoot .main{
+        padding: 6px 10px 10px;
+        flex: 1 1 0;
+        min-height: 0;
+        max-height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+
+
+      /* Hide the portrait-only spacer */
+      #legacyPracticeRoot .game-area-spacer{ display: none; }
+
+
+      /* The empty state should still take the whole space */
+      #legacyPracticeRoot .empty-state{
+        padding: 16px 16px;
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+
+      /* In landscape we hide the standalone status/score/context strip
+         and gate-strip — their info is shown in the centre of the
+         3-column game grid below. !important needed to defeat any inline
+         display style or specificity issues. */
+      #legacyPracticeRoot .context-strip, #legacyPracticeRoot .play-meta, #legacyPracticeRoot .gate-strip{ display: none !important; }
+
+
+      /* The matching game becomes a 3-column layout filling vertical space */
+      #legacyPracticeRoot #wordMatchContainer{
+        flex: 1 1 0;
+        min-height: 0;
+        max-height: 100%;
+        display: flex;
+        overflow: hidden;
+      }
+
+      #legacyPracticeRoot #wordMatchContainer .game{
+        width: 100%;
+        height: 100%;
+        max-height: 100%;
+        min-height: 0;
+        display: grid;
+        /* left cards | centre info | right cards */
+        grid-template-columns: 1fr minmax(140px, 22%) 1fr;
+        grid-template-rows: 1fr;
+        gap: 6px 14px;
+        align-items: stretch;
+      }
+
+      /* The two flow wrappers (display: contents) need to be replaced with
+         actual flex columns in landscape, so cards can stack vertically.
+         overflow: hidden + min-height: 0 prevents any single card from
+         pushing the column past the grid track height. */
+      #legacyPracticeRoot #wordMatchContainer .column-flow{
+        display: flex;
+        flex-direction: column;
+        gap: 6px;
+        height: 100%;
+        max-height: 100%;
+        min-height: 0;
+        overflow: hidden;
+      }
+
+      #legacyPracticeRoot #wordMatchContainer #leftColumn{ grid-column: 1; grid-row: 1; }
+
+      #legacyPracticeRoot #wordMatchContainer #rightColumn{ grid-column: 3; grid-row: 1; }
+
+      /* Swap when target language should be on the left */
+      html.integrated-practice-active[data-col-order="target_first"] #legacyPracticeRoot #wordMatchContainer #leftColumn{ grid-column: 3; }
+
+      html.integrated-practice-active[data-col-order="target_first"] #legacyPracticeRoot #wordMatchContainer #rightColumn{ grid-column: 1; }
+
+
+      /* Each card gets equal share of column height. We use !important on
+         the size-related properties because the base `.card` rule appears
+         later in the source order than this @media block, and would
+         otherwise override these values. */
+      #legacyPracticeRoot .card{
+        flex: 1 1 0 !important;
+        min-height: 0 !important;
+        height: 0 !important;
+        padding: 4px 12px !important;
+        font-size: 14px !important;
+        margin-bottom: 0 !important;
+        border-bottom-width: 3px !important;
+        line-height: 1.15 !important;
+        /* Override the explicit grid-row/grid-column from JS — they apply
+           only in portrait mode now. In landscape, cards live inside the
+           flex columns instead of being grid-positioned siblings. */
+        grid-row: auto !important;
+        grid-column: auto !important;
+      }
+
+      #legacyPracticeRoot .card:active:not(.disabled):not(.correct){
+        transform: translateY(1.5px);
+        margin-bottom: 1.5px !important;
+      }
+
+
+      /* Centre info column: gate progress + score + status, vertically stacked */
+      #legacyPracticeRoot .landscape-info{
+        grid-column: 2;
+        grid-row: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        padding: 4px 6px;
+        text-align: center;
+        min-width: 0;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-mode-chip{
+        appearance: none;
+        background: var(--surface);
+        border: 1px solid var(--border);
+        border-bottom-width: 2px;
+        border-radius: 999px;
+        color: var(--text);
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.25;
+        padding: 7px 10px;
+        min-height: 0;
+        width: 100%;
+        text-align: center;
+        cursor: pointer;
+        word-break: break-word;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-mode-chip:hover{
+        border-color: var(--border-strong);
+        background: var(--surface-2);
+      }
+
+      #legacyPracticeRoot .landscape-info .li-gate-pct{
+        font-family: var(--font-display);
+        font-size: 24px;
+        font-weight: 800;
+        color: var(--primary);
+        line-height: 1;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-gate-label{
+        font-size: 11px;
+        color: var(--text-muted);
+        font-weight: 600;
+        line-height: 1.2;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-progress-bar{
+        width: 100%;
+        max-width: 120px;
+        height: 4px;
+        background: var(--surface-2);
+        border-radius: 2px;
+        overflow: hidden;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-progress-fill{
+        height: 100%;
+        width: 0%;
+        background: linear-gradient(90deg, var(--primary), #60a5fa);
+        transition: width 0.5s ease;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-score{
+        font-family: var(--font-display);
+        font-variant-numeric: tabular-nums;
+        font-size: 14px;
+        white-space: nowrap;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-score .ok{ color: var(--success); font-weight: 800; }
+
+      #legacyPracticeRoot .landscape-info .li-score .ko{ color: var(--danger); font-weight: 800; }
+
+      #legacyPracticeRoot .landscape-info .li-status{
+        font-size: 11px;
+        color: var(--text-faint);
+        line-height: 1.3;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-gate-arrows{
+        display: flex;
+        gap: 4px;
+        margin-top: 2px;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-arrow{
+        width: 28px;
+        height: 28px;
+        min-height: 28px;
+        padding: 0;
+        font-size: 14px;
+        background: var(--surface) !important;
+        color: var(--text-muted) !important;
+        border: 2px solid var(--border) !important;
+        border-bottom-width: 3px !important;
+        border-radius: 8px;
+        font-weight: 800;
+      }
+
+      #legacyPracticeRoot .landscape-info .li-arrow:disabled{ opacity: 0.3; }
+
+    }
+
+    /* In portrait, hide the landscape-only info column */
+    @media not all and (min-aspect-ratio: 13/10){
+      #legacyPracticeRoot .landscape-info{ display: none; }
+
+    }
+
+    /* When portrait but on regular tall phones, keep the landscape-info hidden */
+    #legacyPracticeRoot .landscape-info{ display: none; }
+
+    @media (pointer:coarse) and (hover:none) and (min-aspect-ratio: 13/10){
+      #legacyPracticeRoot .landscape-info{ display: flex; }
+
+    }
+
+
+    #legacyPracticeRoot .card{
+      position: relative;
+      background: var(--surface);
+      /* Duolingo-style "physical button" effect: regular border on top/sides
+         plus a thicker bottom border that creates a satisfying 3D feel.
+         When the card is pressed, the bottom border collapses and the card
+         shifts down by 2px, mimicking the tactile button press. */
+      border: 2px solid var(--border);
+      border-bottom-width: 4px;
+      border-radius: var(--radius-lg);
+      padding: var(--legacy-card-padding);
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: 0.005em;
+      cursor: pointer;
+      user-select: none;
+      transition: transform 0.06s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      /* Wrap rules: prefer breaking at spaces, but if a single word is wider
+         than the card, allow breaking inside it (as a last resort). The old
+         `word-break: break-word` was too aggressive and split short words
+         like "Haus" into "Hau-s". */
+      overflow-wrap: break-word;
+      word-break: normal;
+      hyphens: auto;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    #legacyPracticeRoot .card:hover:not(.correct):not(.disabled){
+      border-color: var(--border-strong);
+    }
+
+    /* On press, simulate the button collapsing: shift down 2px and shrink bottom border */
+    #legacyPracticeRoot .card:active:not(.disabled):not(.correct){
+      transform: translateY(2px);
+      border-bottom-width: 2px;
+      margin-bottom: 2px; /* preserves total layout height */
+    }
+
+    #legacyPracticeRoot .card.selected{
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    #legacyPracticeRoot .card.correct{
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
+      cursor: default;
+    }
+
+    #legacyPracticeRoot .card.word-correct{
+      /* "Word matched, waiting for article" — must look clearly positive,
+         not like an error. We use a calm blue rather than amber to avoid
+         giving the impression of a wrong answer. */
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    #legacyPracticeRoot .card.wrong{
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
+    }
+
+    #legacyPracticeRoot .card.disabled{ pointer-events: none; opacity: 0.7; }
+
+
+    /* ---------- Hook / hint peek (hold-to-flip) ----------
+       Cards with a hint carry a faint dot marker. Holding the card for a
+       moment flips it (3D rotateY) and reveals the hint in small, muted
+       text; releasing flips it back. The hint face is pre-rotated 180deg
+       so it reads correctly when the card is flipped. */
+    #legacyPracticeRoot .card.has-hint::after{
+      content: "";
+      position: absolute;
+      top: 8px; right: 10px;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--text-faint);
+      opacity: 0.55;
+    }
+
+    #legacyPracticeRoot .card{
+      transform-style: preserve-3d;
+      -webkit-touch-callout: none;
+    }
+
+    #legacyPracticeRoot .card.hint-peek, #legacyPracticeRoot .card.hint-peek:active:not(.disabled):not(.correct){
+      /* !important + explicit :active variant: the flip must beat the
+         "physical button press" translateY effect, which is by definition
+         active during a long press (that rule has higher specificity and
+         was silently winning — the card never visually rotated). */
+      transform: rotateY(180deg) !important;
+      transition: transform 0.22s ease;
+    }
+
+    #legacyPracticeRoot .card.has-hint{
+      /* Don't let Android hijack the hold gesture for scrolling/selection —
+         a hijack fires pointercancel and kills the peek timer. */
+      touch-action: none;
+    }
+
+    #legacyPracticeRoot .card .card-front, #legacyPracticeRoot .card .card-hint{
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+    }
+
+    #legacyPracticeRoot .card .card-hint{
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 12px;
+      transform: rotateY(180deg);
+      font-size: 12px;
+      font-weight: 500;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--text-faint);
+      overflow: hidden;
+      pointer-events: none;
+    }
+
+    #legacyPracticeRoot .card.hint-peek .shortcut-badge{ opacity: 0; }
+
+    #legacyPracticeRoot .card.hint-peek::after{ opacity: 0; }
+
+
+    /* Prompt-style peek (typing word, sentence prompt): text is swapped
+       for the hint while held; styling signals "this is a whisper". */
+    #legacyPracticeRoot .hint-peek-text{
+      color: var(--text-faint) !important;
+      font-style: italic;
+      font-weight: 500 !important;
+      font-size: 0.82em !important;
+    }
+
+    #legacyPracticeRoot .hint-dot{
+      display: inline-block;
+      width: 5px; height: 5px;
+      border-radius: 50%;
+      background: var(--text-faint);
+      opacity: 0.55;
+      margin-left: 7px;
+      vertical-align: middle;
+    }
+
+    #legacyPracticeRoot #typingPrompt, #legacyPracticeRoot #sentenceEnglish{
+      user-select: none;
+      -webkit-user-select: none;
+      -webkit-touch-callout: none;
+      touch-action: none;
+    }
+
+
+    /* ---------- v72: explicit learning help ----------
+       Hints and explanations are tap/click controls. Long-press was removed
+       because it hides the text under the user's finger on phones and is
+       not natural on desktop. */
+    #legacyPracticeRoot .learning-tools{
+      /* Help controls never take vertical space in the exercise flow: they
+         sit as a compact overlay in the panel's top-right corner and open
+         their content as a popover. This is what keeps the play surface a
+         single screen height on phones (OnePlus 10 Pro etc.). */
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 28;
+      display: flex;
+      flex-wrap: nowrap;
+      gap: 5px;
+      justify-content: flex-end;
+      align-items: center;
+      margin: 0;
+      padding: 0;
+      max-width: calc(100% - 24px);
+    }
+
+    #legacyPracticeRoot .learning-tools.hidden{ display: none; }
+
+    #legacyPracticeRoot .learning-tools .hint-toggle, #legacyPracticeRoot .learning-tools .explain-toggle{
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 9px;
+      min-height: 26px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      box-shadow: none;
+      opacity: 0.86;
+    }
+
+    #legacyPracticeRoot .learning-tools .hint-toggle.active, #legacyPracticeRoot .learning-tools .explain-toggle.active{
+      /* Keep the help buttons visually neutral even when open. Mobile browsers
+         otherwise tend to leave the last tapped button looking blue/selected. */
+      background: var(--surface-2);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+      opacity: 0.92;
+    }
+
+
+    #legacyPracticeRoot .learning-tools button.hint-toggle:hover:not(:disabled), #legacyPracticeRoot .learning-tools button.explain-toggle:hover:not(:disabled), #legacyPracticeRoot .learning-tools button.hint-toggle:focus:not(:disabled), #legacyPracticeRoot .learning-tools button.explain-toggle:focus:not(:disabled), #legacyPracticeRoot .learning-tools button.hint-toggle:focus-visible:not(:disabled), #legacyPracticeRoot .learning-tools button.explain-toggle:focus-visible:not(:disabled), #legacyPracticeRoot .learning-tools button.hint-toggle.active:hover:not(:disabled), #legacyPracticeRoot .learning-tools button.explain-toggle.active:hover:not(:disabled){
+      background: var(--surface-2) !important;
+      color: var(--text-muted) !important;
+      border-color: var(--border-strong) !important;
+      outline: none;
+    }
+
+    #legacyPracticeRoot .learning-tools button.hint-toggle:active:not(:disabled), #legacyPracticeRoot .learning-tools button.explain-toggle:active:not(:disabled){
+      background: var(--surface-2) !important;
+      color: var(--text-muted) !important;
+      border-color: var(--border-strong) !important;
+    }
+
+
+    #legacyPracticeRoot .learning-panel{
+      /* Popover, not an inline block: absolutely positioned under the toggles
+         so opening a hint/explanation never pushes the exercise down. */
+      position: absolute;
+      top: 34px;
+      right: 0;
+      width: min(320px, calc(100vw - 42px));
+      max-height: min(48vh, 340px);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: color-mix(in srgb, var(--surface) 98%, transparent);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      color: var(--text-muted);
+      font-size: 12.5px;
+      line-height: 1.4;
+      text-align: left;
+      white-space: pre-wrap;
+    }
+
+    #legacyPracticeRoot .sentence-panel .sentence-english, #legacyPracticeRoot .typing-panel .typing-word{ padding-right: 74px; }
+
+    /* Prompts that have a hint/explanation available are tappable to reveal
+       it (single tap, no long-press). A faint dotted underline signals it. */
+    #legacyPracticeRoot .typing-word.has-help, #legacyPracticeRoot .sentence-english.has-help{
+      cursor: help;
+      text-decoration: underline dotted var(--border-strong);
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    #legacyPracticeRoot .learning-panel.hidden{ display: none; }
+
+    #legacyPracticeRoot .learning-panel.explanation{
+      background: #fff7ed;
+      border-color: #fed7aa;
+      color: #7c2d12;
+      font-size: 12.5px;
+    }
+
+
+    /* v74: compact learning help. The old full-width Hint/Explain row cost
+       too much vertical space on phones. The controls are now tiny, tap/click
+       affordances; in sentence order mode they float in the top-right of the
+       exercise and their content opens as a small popover, so the word-bank
+       layout and thumb targets do not move. */
+    #legacyPracticeRoot .learning-tools .hint-toggle{
+      width: 28px;
+      min-width: 28px;
+      height: 28px;
+      min-height: 28px;
+      padding: 0;
+      border-radius: 999px;
+      font-size: 13px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    #legacyPracticeRoot .learning-tools .explain-toggle{
+      min-height: 28px;
+      padding: 0 9px;
+      border-radius: 999px;
+      font-size: 11px;
+      line-height: 1;
+      font-weight: 800;
+    }
+
+    #legacyPracticeRoot .sentence-panel{ position: relative; }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-english{
+      padding-right: 74px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools{
+      order: 1;
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 28;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      max-width: calc(100% - 24px);
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools.hidden{ display: none; }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .learning-panel{
+      position: absolute;
+      top: 34px;
+      right: 0;
+      width: min(310px, calc(100vw - 42px));
+      max-height: min(42vh, 310px);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0;
+      padding: 10px 12px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.18);
+      background: color-mix(in srgb, var(--surface) 98%, transparent);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .learning-panel.explanation{
+      background: color-mix(in srgb, #fff7ed 98%, transparent);
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .learning-panel.hidden{ display: none; }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-help.hidden + .sentence-meta{
+      margin-top: 0;
+    }
+
+
+    #legacyPracticeRoot .typing-panel{ position: relative; }
+
+    #legacyPracticeRoot .typing-panel .typing-word{ padding-right: 36px; }
+
+    #legacyPracticeRoot .typing-panel .learning-tools{
+      position: absolute;
+      top: 10px;
+      right: 12px;
+      z-index: 28;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 5px;
+      margin: 0;
+      padding: 0;
+      max-width: calc(100% - 24px);
+    }
+
+    #legacyPracticeRoot .typing-panel .learning-tools.hidden{ display: none; }
+
+    #legacyPracticeRoot .typing-panel .learning-tools .learning-panel{
+      position: absolute;
+      top: 34px;
+      right: 0;
+      width: min(280px, calc(100vw - 42px));
+      max-height: min(36vh, 250px);
+      overflow: auto;
+      -webkit-overflow-scrolling: touch;
+      margin: 0;
+      padding: 9px 11px;
+      border-radius: 14px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.16);
+      background: color-mix(in srgb, var(--surface) 98%, transparent);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+    }
+
+    #legacyPracticeRoot .typing-panel .learning-tools .learning-panel.hidden{ display: none; }
+
+
+    #legacyPracticeRoot .card .card-hint-btn{
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      z-index: 3;
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: rgba(255,255,255,0.72);
+      color: var(--text-faint);
+      font-size: 12px;
+      font-weight: 800;
+      line-height: 20px;
+      box-shadow: none;
+    }
+
+    #legacyPracticeRoot .card .card-hint-btn.active{
+      background: rgba(255,255,255,0.9);
+      color: var(--text-muted);
+      border-color: var(--border-strong);
+    }
+
+    #legacyPracticeRoot .card .card-hint-btn:hover:not(:disabled), #legacyPracticeRoot .card .card-hint-btn:focus:not(:disabled), #legacyPracticeRoot .card .card-hint-btn:focus-visible:not(:disabled), #legacyPracticeRoot .card .card-hint-btn.active:hover:not(:disabled){
+      background: rgba(255,255,255,0.9) !important;
+      color: var(--text-muted) !important;
+      border-color: var(--border-strong) !important;
+      outline: none;
+    }
+
+    #legacyPracticeRoot .card.has-hint::after{ display: none; }
+
+    #legacyPracticeRoot .card.has-hint{ touch-action: manipulation; }
+
+    #legacyPracticeRoot .card .card-front{ transition: opacity 0.12s ease; }
+
+    #legacyPracticeRoot .card .card-hint{
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px 30px 10px 12px;
+      transform: none;
+      opacity: 0;
+      pointer-events: none;
+      font-size: 12px;
+      font-weight: 600;
+      font-style: italic;
+      line-height: 1.3;
+      color: var(--text-muted);
+      background: var(--surface);
+      border-radius: inherit;
+      overflow: hidden;
+      transition: opacity 0.12s ease;
+      backface-visibility: visible;
+      -webkit-backface-visibility: visible;
+    }
+
+    #legacyPracticeRoot .card.hint-open .card-front, #legacyPracticeRoot .card.hint-open .shortcut-badge{ opacity: 0; }
+
+    #legacyPracticeRoot .card.hint-open .card-hint{ opacity: 1; }
+
+    #legacyPracticeRoot .card.hint-peek, #legacyPracticeRoot .card.hint-peek:active:not(.disabled):not(.correct){ transform: none !important; }
+
+    #legacyPracticeRoot #typingPrompt, #legacyPracticeRoot #sentenceEnglish{
+      touch-action: manipulation;
+      -webkit-touch-callout: default;
+    }
+
+
+
+    #legacyPracticeRoot .shortcut-badge{
+      position: absolute;
+      top: 6px;
+      left: 8px;
+      font-size: 10px;
+      color: var(--text-faint);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    /* ---------- Game area: typing ---------- */
+    #legacyPracticeRoot .typing-panel{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px 18px 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #legacyPracticeRoot .typing-word{
+      font-family: var(--font-display);
+      font-size: 32px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      text-align: center;
+      margin: 8px 0 6px;
+      color: var(--text);
+      line-height: 1.2;
+    }
+
+    #legacyPracticeRoot .typing-help{
+      text-align: center;
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    #legacyPracticeRoot .typing-clue, #legacyPracticeRoot .progressive-clue{
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      border-radius: 12px;
+      padding: 13px 14px;
+      margin: 0 0 14px;
+      text-align: center;
+      color: var(--text);
+      /* Monospace: every slot is the same width, so gaps are countable at a
+         glance and the pattern doesn't reflow while letters fill in live. */
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    #legacyPracticeRoot .clue-gap{ opacity: 0.32; }
+
+    /* 4.5.23: keep the exact existing continuous underscore for vowels.
+       Consonants use the same glyph, size and geometry, but at lower opacity
+       so the word rhythm stays visually continuous while still giving a
+       subtle vowel/consonant hint. */
+    #legacyPracticeRoot .clue-gap-consonant{ opacity: 0.18; }
+
+    #legacyPracticeRoot .adaptive-gap-hints-surface{
+      background: color-mix(in srgb, var(--surface-2) 68%, var(--surface) 32%);
+    }
+
+    #legacyPracticeRoot .clue-fill{ color: var(--primary); }
+
+    #legacyPracticeRoot .clue-fill.clue-wrong{
+      color: var(--danger);
+      background: var(--danger-soft);
+      border-radius: 5px;
+      padding: 0 2px;
+    }
+
+    /* 4.5.4: every full-typing surface reuses the Adaptive clue renderer.
+       A full-typing task is simply an Adaptive pattern with every letter slot
+       hidden and zero helper letters. Slots stay visible while typed letters
+       fill them, so the expected answer length never disappears. */
+    #legacyPracticeRoot .typing-slot-clue{
+      font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+      letter-spacing: 0.08em;
+    }
+
+    #legacyPracticeRoot .blank-type-shell{
+      display:inline-flex;
+      flex-direction:column;
+      align-items:stretch;
+      vertical-align:middle;
+      margin:0 2px;
+      line-height:1.15;
+    }
+
+    #legacyPracticeRoot .blank-type-shell .blank-input{ margin:2px 0 0; }
+
+    #legacyPracticeRoot .blank-type-guide{
+      min-height:16px;
+      color:var(--text-muted);
+      font-family:ui-monospace,"SF Mono",SFMono-Regular,Menlo,Consolas,monospace;
+      font-size:12px;
+      font-weight:700;
+      letter-spacing:.08em;
+      white-space:nowrap;
+      text-align:center;
+    }
+
+
+    /* Compact difficulty indicator: 5 dots instead of "Level 2/5 · about
+       25% hidden" prose. */
+    #legacyPracticeRoot .level-dots{
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      margin: 0 0 10px;
+    }
+
+    #legacyPracticeRoot .level-dots i{
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: var(--border-strong);
+      opacity: 0.5;
+    }
+
+    #legacyPracticeRoot .level-dots i.on{
+      background: var(--primary);
+      opacity: 1;
+    }
+
+    #legacyPracticeRoot .progressive-clue{
+      text-align: left;
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+
+    #legacyPracticeRoot .progressive-input{
+      display: block;
+      width: 100%;
+      max-width: none;
+      margin: 0 0 14px;
+    }
+
+    /* v66: full-answer progressive tasks can be long phrases or whole
+       sentences. A one-line field hides what the learner has already typed,
+       especially with the in-app keyboard docked on mobile. Full-answer
+       fields/previews therefore get a roomy, wrapping surface. */
+    #legacyPracticeRoot .progressive-full-input{
+      min-height: 58px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-size: 18px;
+      line-height: 1.45;
+      letter-spacing: 0.01em;
+    }
+
+    #legacyPracticeRoot textarea.progressive-input{
+      font: inherit;
+      width: 100%;
+      max-width: none;
+      min-height: 104px;
+      max-height: 32vh;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      line-height: 1.45;
+      resize: vertical;
+      overflow-y: auto;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+
+    #legacyPracticeRoot textarea.progressive-input:focus{
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    #legacyPracticeRoot .full-answer-preview{
+      text-align: left;
+      font-family: var(--font-sans);
+      letter-spacing: 0.01em;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      word-break: normal;
+      min-height: 58px;
+      max-height: 24vh;
+      overflow-y: auto;
+    }
+
+    #legacyPracticeRoot .full-answer-preview.empty{
+      color: var(--text-faint);
+      font-style: italic;
+      font-weight: 600;
+    }
+
+    #legacyPracticeRoot .full-answer-preview .fixed-punctuation{
+      color: var(--text-faint);
+      opacity: .78;
+      font-weight: 750;
+    }
+
+    #legacyPracticeRoot .full-answer-input-hidden{
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      min-height: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    #legacyPracticeRoot .inline-keypad{
+      display: grid;
+      gap: 3px;
+      margin: 4px 0 12px;
+      padding-inline: 3px;
+      touch-action: none;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    #legacyPracticeRoot .inline-keypad.hidden{ display: none !important; }
+
+    #legacyPracticeRoot .inline-keypad.desktop-language-keypad{
+      display:flex;justify-content:center;gap:6px;margin:4px 0 10px;padding:0;touch-action:auto;
+    }
+
+    #legacyPracticeRoot .inline-keypad.desktop-language-keypad .inline-keypad-row{
+      display:flex;width:auto;gap:6px;overflow:visible;
+    }
+
+    #legacyPracticeRoot .inline-keypad.desktop-language-keypad button.inline-keypad-key{
+      width:42px;min-width:42px;min-height:38px;font-size:16px;border-radius:9px;
+    }
+
+    #legacyPracticeRoot .bank-word .desktop-shortcut{
+      display:inline-grid;place-items:center;min-width:17px;height:17px;margin-left:6px;padding:0 4px;
+      border:1px solid var(--border);border-radius:999px;color:var(--text-faint);font-size:9px;font-weight:800;
+      vertical-align:middle;background:var(--surface-2);
+    }
+
+
+    /* When the in-app keyboard is on screen, the play surface switches to a
+       compact layout so prompt + clue + keyboard + actions fit a phone
+       viewport WITHOUT scrolling. */
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .game-area-spacer{ display: none; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-panel{ padding: 14px 12px 12px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-word{ font-size: 24px; margin: 2px 0 4px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .level-dots{ margin: 0 0 6px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-help{ font-size: 12px; margin-bottom: 6px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-clue, html.integrated-practice-active.keypad-active #legacyPracticeRoot .progressive-clue{
+      padding: 9px 10px;
+      margin: 0 0 8px;
+      font-size: 19px;
+    }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-english{ font-size: 18px; margin-bottom: 4px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-result{ margin-top: 8px; min-height: 18px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .progressive-input{ min-height: 40px; margin-bottom: 6px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .progressive-full-input{ min-height: 64px; font-size: 17px; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot textarea.progressive-full-input{ min-height: 112px; max-height: 22vh; }
+
+    html.integrated-practice-active.keypad-active #legacyPracticeRoot .full-answer-preview{ min-height: 68px; max-height: 22vh; font-size: 16px; }
+
+    @media (max-height: 760px){
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key{ min-height: 46px; font-size: 14px; }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-word{ font-size: 21px; }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-clue, html.integrated-practice-active.keypad-active #legacyPracticeRoot .progressive-clue{ font-size: 17px; padding: 7px 8px; }
+
+    }
+
+    #legacyPracticeRoot .inline-keypad-row{
+      display: grid;
+      grid-template-columns: repeat(var(--key-count, 1), minmax(0, 1fr));
+      justify-content: center;
+      align-items: stretch;
+      gap: 1.5px;
+      width: 100%;
+      max-width: 100%;
+      box-sizing: border-box;
+      overflow: hidden;
+    }
+
+    /* Important: this selector intentionally beats the global button:not(.icon-btn)
+       rule. Without the higher specificity the general blue button styling gives
+       every key large padding/min-height, causing horizontal overflow on phones. */
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key{
+      appearance: none;
+      box-sizing: border-box;
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      min-height: 46px;
+      padding: 0;
+      margin: 0;
+      border: 1px solid var(--border);
+      border-bottom: 3px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 9px;
+      font-size: clamp(14px, 4.35vw, 18px);
+      font-weight: 850;
+      line-height: 1;
+      letter-spacing: 0;
+      cursor: pointer;
+      transition: background-color 0.08s ease, border-color 0.08s ease, box-shadow 0.08s ease, filter 0.08s ease;
+      touch-action: none;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    /* Keep key presses visually stable. The generic app button :active rule adds
+       margin/translation; on a fixed mobile dock that makes the keyboard jump.
+       Use an inset press effect instead, with no geometry change. */
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key:active, #legacyPracticeRoot .inline-keypad button.inline-keypad-key.is-pressing{
+      transform: none !important;
+      margin: 0 !important;
+      border-bottom-width: 3px;
+      background: color-mix(in srgb, var(--surface) 88%, var(--primary) 12%);
+      color: var(--text);
+      box-shadow: inset 0 2px 5px rgba(15, 23, 42, 0.14);
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key:hover:not(:disabled), #legacyPracticeRoot .inline-keypad button.inline-keypad-key:focus:not(:disabled), #legacyPracticeRoot .inline-keypad button.inline-keypad-key:focus-visible:not(:disabled){
+      background: var(--surface) !important;
+      color: var(--text) !important;
+      outline: none;
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key.wide{
+      font-size: 13px;
+      font-weight: 750;
+    }
+
+    #legacyPracticeRoot .inline-keypad-key.backspace-key{
+      grid-column: span 2;
+      background: var(--surface-2);
+      border-color: var(--border-strong);
+      color: var(--text-faint);
+      font-size: 20px;
+    }
+
+    /* Punctuation row: keys are small and centred, not stretched across the
+       width, so they can never be mistaken for the space bar. */
+    #legacyPracticeRoot .inline-keypad-row.punct-row{
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key.punct-key{
+      flex: 0 0 auto;
+      width: 40px;
+      min-width: 40px;
+      max-width: 40px;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-faint);
+      background: var(--surface-2);
+    }
+
+    #legacyPracticeRoot .inline-keypad-row.tools-row{
+      grid-template-columns: repeat(var(--key-count, 1), minmax(0, min(120px, 34vw)));
+    }
+
+    #legacyPracticeRoot .inline-keypad-row.tools-row.full-tools-row{
+      grid-template-columns: minmax(52px, 0.9fr) minmax(132px, 3.4fr) minmax(52px, 0.9fr);
+      gap: 6px;
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key.space-key{
+      font-size: 13px;
+      font-weight: 850;
+      letter-spacing: 0.02em;
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key.space-key::before{
+      content: "";
+      display: inline-block;
+      width: min(76px, 30vw);
+      height: 3px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.72;
+      vertical-align: middle;
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key.space-key span{
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      white-space: nowrap;
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key.backspace-key{
+      font-size: 18px;
+    }
+
+    #legacyPracticeRoot .inline-keypad button.inline-keypad-key.clear-key{
+      font-size: 11px;
+      font-weight: 750;
+      opacity: 0.72;
+    }
+
+
+    #legacyPracticeRoot .inline-keypad-target{
+      caret-color: transparent;
+      cursor: default;
+    }
+
+    #legacyPracticeRoot .inline-keypad-input-hidden{
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      min-height: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+
+    /* Desktop masked recall uses the same visible slot/clue surface as mobile.
+       The real input remains focusable for the physical keyboard, but the
+       redundant “Missing letters only” box is not drawn. */
+    #legacyPracticeRoot .desktop-masked-input-hidden{
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      min-height: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      clip-path: inset(50%) !important;
+    }
+
+    /* 4.5.15: every task that already exposes live Adaptive-style slots uses
+       those slots as the only visible typing surface on both desktop and
+       touch. The real input stays focusable for physical-keyboard input but
+       never creates a second "Full answer" / "Missing letters only" box. */
+    #legacyPracticeRoot .slot-answer-input-hidden,
+    #legacyPracticeRoot .tx-typing.slot-answer-input-hidden{
+      position: absolute !important;
+      width: 1px !important;
+      height: 1px !important;
+      min-width: 1px !important;
+      min-height: 1px !important;
+      max-width: 1px !important;
+      max-height: 1px !important;
+      padding: 0 !important;
+      margin: 0 !important;
+      border: 0 !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+      clip-path: inset(50%) !important;
+      overflow: hidden !important;
+    }
+
+    #legacyPracticeRoot .slot-input-surface{
+      cursor: text;
+      transition: border-color .12s ease, box-shadow .12s ease, background-color .12s ease;
+    }
+
+    #legacyPracticeRoot .slot-input-surface.is-input-focused{
+      border-color: var(--primary) !important;
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+
+    #legacyPracticeRoot .typing-clue.desktop-physical-input-target,
+    #legacyPracticeRoot .progressive-clue.desktop-physical-input-target{
+      cursor: text;
+    }
+
+    @media (max-width: 480px){
+      #legacyPracticeRoot .typing-panel{ padding: 22px 14px 18px; }
+
+      #legacyPracticeRoot .inline-keypad{ gap: 4px; margin: 2px 0 8px; }
+
+      #legacyPracticeRoot .inline-keypad-row{ gap: 3px; }
+
+      #legacyPracticeRoot .inline-keypad button.inline-keypad-key{
+        min-height: clamp(28px, 7.8vw, 36px);
+        border-radius: 7px;
+        font-size: clamp(12px, 3.8vw, 16px);
+      }
+
+      #legacyPracticeRoot .inline-keypad button.inline-keypad-key.wide{ font-size: 12px; }
+
+      #legacyPracticeRoot .progressive-input{ margin-bottom: 8px; }
+
+    }
+
+
+
+    /* v57: On touch devices the in-app letter pad is not part of the answer
+       field/card anymore. It becomes a bottom input dock, so the answer clue
+       can stay readable while the keys use the full viewport width. */
+    @media (pointer: coarse) and (hover: none){
+      html.integrated-practice-active.keypad-active{
+        --practice-dock-bottom: max(8px, env(safe-area-inset-bottom));
+        --practice-actions-h: 56px;
+        --practice-keypad-bottom: calc(var(--practice-dock-bottom) + var(--practice-actions-h) + 8px);
+        /* Space reserved BELOW the exercise so its content never hides under
+           the fixed keypad+actions dock. Reserved in ONE place only (the
+           panel's padding-bottom). The old build reserved it twice — body
+           padding-bottom AND panel margin-bottom — which stacked into ~272px
+           of empty scrollable space under a short card on tall phones
+           (OnePlus 10 Pro). The keypad is position:fixed, so it does not add
+           to scrollHeight itself; only this reservation does. */
+        --practice-dock-space: calc(var(--practice-keypad-bottom) + 152px + 6px);
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-panel, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-panel{
+        padding-bottom: var(--practice-dock-space);
+        margin-bottom: 0;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-form{
+        display: contents;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad:not(.hidden){
+        position: fixed;
+        left: max(4px, env(safe-area-inset-left));
+        right: max(4px, env(safe-area-inset-right));
+        bottom: var(--practice-keypad-bottom);
+        z-index: 80;
+        display: grid;
+        gap: 4px;
+        margin: 0;
+        padding: 7px 6px 6px;
+        border: 1px solid rgba(148, 163, 184, 0.36);
+        border-radius: 18px;
+        background: color-mix(in srgb, var(--bg) 92%, white 8%);
+        box-shadow: 0 18px 42px rgba(15, 23, 42, 0.16);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        overflow: hidden;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad-row{
+        gap: 3px;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key{
+        min-height: clamp(40px, 10.4vw, 48px);
+        border-radius: 10px;
+        font-size: clamp(15px, 4.7vw, 19px);
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key:hover:not(:disabled), html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key:focus:not(:disabled), html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key:focus-visible:not(:disabled){
+        background: var(--surface) !important;
+        color: var(--text) !important;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad-row.tools-row{
+        grid-template-columns: repeat(var(--key-count, 1), minmax(0, min(150px, 42vw)));
+        justify-content: center;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad-row.tools-row.full-tools-row{
+        grid-template-columns: minmax(56px, 0.8fr) minmax(150px, 3.6fr) minmax(56px, 0.8fr);
+        gap: 6px;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key.space-key::before{
+        width: min(98px, 36vw);
+        height: 3px;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key.clear-key{
+        opacity: 0.62;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-actions, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-actions{
+        position: fixed;
+        left: max(8px, env(safe-area-inset-left));
+        right: max(8px, env(safe-area-inset-right));
+        bottom: var(--practice-dock-bottom);
+        z-index: 81;
+        display: flex !important;
+        gap: 8px;
+        min-height: var(--practice-actions-h);
+        padding: 0;
+        margin: 0;
+      }
+
+      /* Check dominant and pinned to the bottom-right of the docked bar. */
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-actions .primary-action, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-actions .primary-action{
+        order: 9;
+        flex: 1 1 auto;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-actions .ghost, html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-actions .secondary, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-actions .ghost, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-actions .secondary{
+        flex: 0 1 auto;
+        min-width: 84px;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-actions button, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-actions button{
+        min-height: var(--practice-actions-h);
+        border-radius: 16px;
+        margin: 0 !important;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-actions button:active:not(:disabled), html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-actions button:active:not(:disabled){
+        margin: 0 !important;
+        transform: none !important;
+        border-bottom-width: 4px;
+        filter: brightness(0.96);
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-result, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-result{
+        min-height: 20px;
+      }
+
+    }
+
+
+    @media (pointer: coarse) and (hover: none) and (max-height: 760px){
+      html.integrated-practice-active.keypad-active{ --practice-dock-space: 246px; --practice-actions-h: 52px; }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad:not(.hidden){ padding: 6px 5px 5px; gap: 3px; border-radius: 16px; }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad-row{ gap: 2px; }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key{
+        min-height: clamp(36px, 9.2vw, 42px);
+        font-size: clamp(14px, 4.1vw, 17px);
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad-row.tools-row.full-tools-row{
+        grid-template-columns: minmax(48px, 0.75fr) minmax(132px, 3.7fr) minmax(48px, 0.75fr);
+        gap: 4px;
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .inline-keypad button.inline-keypad-key.space-key::before{
+        width: min(86px, 34vw);
+      }
+
+      html.integrated-practice-active.keypad-active #legacyPracticeRoot .typing-actions button, html.integrated-practice-active.keypad-active #legacyPracticeRoot .sentence-actions button{ border-radius: 14px; }
+
+    }
+
+    #legacyPracticeRoot .typing-form{ display: grid; gap: 10px; }
+
+    /* Check is the primary action: bottom-right, dominant, larger tap area.
+       Reveal (a give-up action) sits left and stays compact. */
+    #legacyPracticeRoot .typing-actions.practice-actions, #legacyPracticeRoot .sentence-actions.practice-actions{
+      display: flex;
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    #legacyPracticeRoot .typing-actions.practice-actions .ghost, #legacyPracticeRoot .sentence-actions.practice-actions .ghost{
+      flex: 0 0 auto;
+    }
+
+    #legacyPracticeRoot .typing-actions.practice-actions .primary-action, #legacyPracticeRoot .sentence-actions.practice-actions .primary-action{
+      flex: 1 1 auto;
+      order: 2;
+      min-height: 56px;
+      font-size: 18px;
+      font-weight: 800;
+    }
+
+    #legacyPracticeRoot .typing-actions.practice-actions .ghost{
+      order: 1;
+    }
+
+    #legacyPracticeRoot .typing-result{
+      margin-top: 14px;
+      font-size: 14px;
+      text-align: center;
+      min-height: 1.4em;
+      font-weight: 500;
+    }
+
+
+    /* ---------- Game area: sentences ---------- */
+    #legacyPracticeRoot .sentence-panel{
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 22px 18px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    #legacyPracticeRoot .sentence-english{
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      margin-bottom: 6px;
+      line-height: 1.4;
+      letter-spacing: -0.01em;
+    }
+
+    #legacyPracticeRoot .sentence-help{
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    #legacyPracticeRoot .sentence-meta{
+      font-size: 12px;
+      color: var(--text-faint);
+      margin-bottom: 16px;
+    }
+
+    #legacyPracticeRoot .sentence-meta.under-bank{
+      margin: -4px 0 14px;
+      text-align: center;
+    }
+
+    #legacyPracticeRoot .sentence-meta.order-meta{
+      margin: -6px 0 14px;
+      font-size: 11px;
+      opacity: 0.72;
+    }
+
+    #legacyPracticeRoot .sentence-target{
+      font-size: 17px;
+      line-height: 2.2;
+      margin-bottom: 14px;
+      word-break: break-word;
+    }
+
+    #legacyPracticeRoot .sentence-token{ white-space: pre-wrap; }
+
+    #legacyPracticeRoot .blank-chip{
+      display: inline-block;
+      background: var(--surface-2);
+      border: 1px dashed var(--border-strong);
+      color: var(--text);
+      padding: 4px 12px;
+      margin: 0 2px;
+      border-radius: 6px;
+      font-size: 16px;
+      min-height: 32px;
+      cursor: pointer;
+    }
+
+    #legacyPracticeRoot .blank-chip.active{
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      border-style: solid;
+    }
+
+    /* Sentence blanks are buttons, but they are answer slots rather than
+       primary actions. Reset every physical-button style, not only its text. */
+    #legacyPracticeRoot button.blank-chip{
+      appearance: none;
+      display: inline-block;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px dashed var(--border-strong);
+      border-bottom-width: 1px;
+      border-radius: 6px;
+      padding: 4px 12px;
+      min-height: 32px;
+      margin: 0 2px;
+      font-weight: inherit;
+      letter-spacing: normal;
+      transform: none;
+    }
+
+    #legacyPracticeRoot button.blank-chip:hover:not(:disabled){ background: var(--surface-2); }
+
+    #legacyPracticeRoot button.blank-chip.active,
+    #legacyPracticeRoot button.blank-chip.active:hover:not(:disabled){
+      background: var(--primary-soft);
+      color: var(--text);
+      border-color: var(--primary);
+      border-style: solid;
+    }
+
+    #legacyPracticeRoot button.blank-chip:active:not(:disabled){
+      transform: none;
+      border-bottom-width: 1px;
+      margin: 0 2px;
+    }
+
+    #legacyPracticeRoot .grammar-select-answer{
+      display:block;
+      width:100%;
+      padding:12px 14px;
+      border:1px dashed var(--border-strong);
+      border-radius:12px;
+      background:var(--surface-2);
+      color:var(--text-muted);
+      font-size:15px;
+      font-weight:700;
+      line-height:1.4;
+      text-align:center;
+    }
+
+    #legacyPracticeRoot .grammar-select-answer.chosen{
+      border-style:solid;
+      border-color:var(--primary);
+      background:var(--primary-soft);
+      color:var(--text);
+    }
+
+    #legacyPracticeRoot .blank-input{
+      display: inline-block;
+      width: auto;
+      min-width: 90px;
+      max-width: 180px;
+      padding: 4px 8px;
+      margin: 0 2px;
+      font-size: 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      min-height: 36px;
+    }
+
+    #legacyPracticeRoot .blank-input:focus, #legacyPracticeRoot .blank-input.keypad-input-active{
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 2px var(--primary-soft);
+    }
+
+    #legacyPracticeRoot .sentence-bank{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    #legacyPracticeRoot .bank-word{
+      background: var(--surface) !important;
+      border: 2px solid var(--border) !important;
+      border-bottom: 4px solid var(--border-strong) !important;
+      color: var(--text) !important;
+      padding: 8px 16px;
+      border-radius: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      min-height: 42px;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.06s ease;
+    }
+
+    #legacyPracticeRoot .bank-word.used{
+      opacity: 0.42;
+      cursor: default;
+      transform: none !important;
+    }
+
+    #legacyPracticeRoot .bank-word:hover:not(:disabled):not(.used){ background: var(--surface-2) !important; }
+
+    #legacyPracticeRoot .bank-word:active:not(:disabled):not(.used){
+      transform: translateY(2px);
+      border-bottom-width: 2px !important;
+      margin-bottom: 2px;
+    }
+
+    /* ---------- Reorder ("order") sub-mode ----------
+       The word bank is slot-stable: every word keeps its original place even
+       after it has been tapped. Used slots become invisible placeholders, not
+       grey cards, so fast tapping does not move the user's next target. */
+    #legacyPracticeRoot .sentence-panel.order-mode{
+      --order-gap: 6px;
+      --order-chip-font: 15px;
+      --order-chip-pady: 8px;
+      --order-chip-padx-bank: 16px;
+      --order-chip-padx-build: 14px;
+      --order-chip-minh: 42px;
+      --order-chip-radius: 14px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode.order-compact{
+      --order-gap: 5px;
+      --order-chip-font: 14px;
+      --order-chip-pady: 7px;
+      --order-chip-padx-bank: 12px;
+      --order-chip-padx-build: 11px;
+      --order-chip-minh: 37px;
+      --order-chip-radius: 12px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode.order-dense{
+      --order-gap: 4px;
+      --order-chip-font: 13px;
+      --order-chip-pady: 6px;
+      --order-chip-padx-bank: 9px;
+      --order-chip-padx-build: 8px;
+      --order-chip-minh: 33px;
+      --order-chip-radius: 11px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode.order-micro{
+      --order-gap: 3px;
+      --order-chip-font: 12px;
+      --order-chip-pady: 5px;
+      --order-chip-padx-bank: 7px;
+      --order-chip-padx-build: 7px;
+      --order-chip-minh: 30px;
+      --order-chip-radius: 10px;
+      --order-build-pad: 7px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode.order-nano{
+      --order-gap: 2px;
+      --order-chip-font: 11px;
+      --order-chip-pady: 4px;
+      --order-chip-padx-bank: 6px;
+      --order-chip-padx-build: 6px;
+      --order-chip-minh: 27px;
+      --order-chip-radius: 9px;
+      --order-build-pad: 6px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode.order-pico{
+      --order-gap: 2px;
+      --order-chip-font: 10px;
+      --order-chip-pady: 3px;
+      --order-chip-padx-bank: 5px;
+      --order-chip-padx-build: 5px;
+      --order-chip-minh: 24px;
+      --order-chip-radius: 8px;
+      --order-build-pad: 5px;
+    }
+
+    #legacyPracticeRoot .order-build{
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--order-gap);
+      align-items: flex-start;
+      height: var(--order-build-h, 64px);
+      min-height: 0;
+      max-height: var(--order-build-h, 64px);
+      padding: var(--order-build-pad, 10px);
+      margin-bottom: 10px;
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      background: var(--surface-2);
+      overflow: hidden;
+      overflow-anchor: none;
+      contain: layout paint;
+    }
+
+    #legacyPracticeRoot .order-build.empty{ align-items: center; justify-content: center; }
+
+    #legacyPracticeRoot .order-empty-hint{
+      color: var(--text-faint);
+      font-size: 14px;
+      font-style: italic;
+    }
+
+    #legacyPracticeRoot .order-chip{
+      background: var(--primary-soft) !important;
+      border: 2px solid var(--primary) !important;
+      border-bottom: 4px solid var(--primary-deep) !important;
+      color: var(--text) !important;
+      padding: var(--order-chip-pady) var(--order-chip-padx-build);
+      border-radius: var(--order-chip-radius);
+      font-size: var(--order-chip-font);
+      font-weight: 700;
+      min-height: var(--order-chip-minh);
+      transition: transform 0.06s ease, border-color 0.15s ease;
+    }
+
+    #legacyPracticeRoot .order-chip:active:not(:disabled){
+      transform: translateY(2px);
+      border-bottom-width: 2px !important;
+      margin-bottom: 0;
+    }
+
+    #legacyPracticeRoot .sentence-bank.order-bank{
+      align-items: flex-start;
+      align-content: flex-start;
+      gap: var(--order-gap);
+      height: var(--order-bank-h, 86px);
+      min-height: 0;
+      max-height: var(--order-bank-h, 86px);
+      overflow: hidden;
+      overflow-anchor: none;
+      contain: layout paint;
+    }
+
+    #legacyPracticeRoot .sentence-bank.order-bank .bank-word{
+      padding: var(--order-chip-pady) var(--order-chip-padx-bank);
+      border-radius: var(--order-chip-radius);
+      font-size: var(--order-chip-font);
+      min-height: var(--order-chip-minh);
+    }
+
+    #legacyPracticeRoot .sentence-bank.order-bank .bank-word.order-placeholder{
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode, #legacyPracticeRoot .sentence-panel.order-mode .sentence-target, #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank, #legacyPracticeRoot .sentence-panel.order-mode .order-build{
+      overflow-anchor: none;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .bank-word:active:not(:disabled):not(.used){
+      margin-bottom: 0;
+    }
+
+    /* In order mode, the word bank remains directly under the answer field.
+       The Check/Clear/Reveal row stays under the word bank as requested.
+       Word-card positions remain stable because used words leave invisible slots,
+       so fast tapping keeps targeting the same card positions. */
+    #legacyPracticeRoot .sentence-panel.order-mode{
+      display: flex;
+      flex-direction: column;
+      padding-top: 18px;
+      padding-bottom: 16px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-english{ order: 1; margin-bottom: 6px; padding-right: 74px; }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-help{ order: 2; }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-target{ order: 3; margin-bottom: 8px; }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank{ order: 4; margin-bottom: 8px; }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-actions{
+      order: 5;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 0.82fr) minmax(0, 0.82fr);
+      gap: 6px;
+      margin: 0;
+      min-height: 42px;
+      overflow-anchor: none;
+      /* Order mode is optimized for rapid thumb tapping. The action row is
+         fixed to a comfortable bottom thumb zone so Check/Clear/Reveal never
+         jumps when the word bank or answer field changes height. The row still
+         belongs to the order exercise and remains visually after the word bank,
+         but it is taken out of document flow for stability. */
+      position: fixed;
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(16px, calc(env(safe-area-inset-bottom) + 12px));
+      z-index: 34;
+      max-width: 720px;
+      width: auto;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 7px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.18);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-actions button{
+      min-height: 40px;
+      padding: 8px 10px;
+      font-size: 14px;
+      border-radius: 12px;
+      white-space: nowrap;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank.order-bank{
+      margin-bottom: 10px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-meta.under-bank{
+      order: 6;
+      margin: -2px 0 8px;
+      min-height: 14px;
+      text-align: center;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-result{
+      order: 7;
+      margin-top: 0;
+      min-height: 0;
+      overflow-anchor: none;
+    }
+
+    /* In order mode the action row is fixed to the thumb zone. Feedback must
+       not render behind those controls, so non-empty feedback becomes a fixed
+       strip directly above the action row. Empty feedback takes no space. */
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-result:empty{
+      display: none;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-result:not(:empty){
+      display: block;
+      position: fixed;
+      left: max(12px, env(safe-area-inset-left));
+      right: max(12px, env(safe-area-inset-right));
+      bottom: max(82px, calc(env(safe-area-inset-bottom) + 78px));
+      z-index: 33;
+      width: auto;
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 97%, transparent);
+      box-shadow: 0 10px 24px rgba(15, 23, 42, 0.14);
+      backdrop-filter: saturate(180%) blur(10px);
+      -webkit-backdrop-filter: saturate(180%) blur(10px);
+      text-align: center;
+      line-height: 1.35;
+      pointer-events: none;
+    }
+
+
+    /* v79: portrait phone viewport discipline.
+       The app should feel like a native drill screen: no page-level scrolling
+       during practice on tall phones such as OnePlus 10 Pro / recent iPhone.
+       We compact chrome first, then compact chips/cards only when necessary. */
+    @media (pointer: coarse) and (hover: none) and (max-aspect-ratio: 13/10){
+      html.integrated-practice-active, #legacyPracticeRoot{
+        height: var(--vh, 100dvh);
+        max-height: var(--vh, 100dvh);
+        overflow: hidden;
+      }
+
+      #legacyPracticeRoot{
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+      }
+
+      #legacyPracticeRoot .appbar{
+        position: static;
+        flex: 0 0 auto;
+      }
+
+      #legacyPracticeRoot .appbar-inner{
+        padding: 5px 10px;
+        gap: 8px;
+      }
+
+      #legacyPracticeRoot .brand{ font-size: 17px; }
+
+      #legacyPracticeRoot .brand svg{ width: 23px; height: 23px; }
+
+      #legacyPracticeRoot .icon-btn{ width: 36px; height: 36px; min-height: 36px; }
+
+      #legacyPracticeRoot .main{
+        height: calc(var(--vh, 100dvh) - var(--appbar-h, 48px));
+        max-height: calc(var(--vh, 100dvh) - var(--appbar-h, 48px));
+        flex: 1 1 0;
+        min-height: 0;
+        padding: 6px 10px 8px;
+        overflow: hidden;
+      }
+
+      #legacyPracticeRoot .context-strip{ margin-bottom: 4px; gap: 6px; }
+
+      #legacyPracticeRoot .context-chip{
+        min-height: 34px;
+        padding: 5px 8px;
+        font-size: 12px;
+        border-radius: 12px;
+        gap: 7px;
+      }
+
+      #legacyPracticeRoot .chip-language-badge{ padding: 4px 7px; font-size: 12px; }
+
+      #legacyPracticeRoot .chip-main strong{ max-width: min(58vw, 430px); }
+
+      #legacyPracticeRoot .chip-main small{ max-width: min(58vw, 430px); }
+
+      #legacyPracticeRoot .play-meta{
+        margin-bottom: 4px;
+        gap: 6px;
+        font-size: 11px;
+        line-height: 1.2;
+      }
+
+      #legacyPracticeRoot .gate-strip{
+        padding: 5px 8px;
+        margin-bottom: 4px;
+        gap: 6px;
+        border-radius: 12px;
+      }
+
+      #legacyPracticeRoot .gate-summary-text{ font-size: 11px; line-height: 1.2; }
+
+      #legacyPracticeRoot .gate-progress-bar{ height: 3px; }
+
+      #legacyPracticeRoot .game-area-spacer{ display: none; }
+
+
+      #legacyPracticeRoot #wordMatchContainer, #legacyPracticeRoot #wordTypingContainer, #legacyPracticeRoot #sentenceContainer, #legacyPracticeRoot .empty-state{
+        flex: 1 1 0;
+        min-height: 0;
+        max-height: 100%;
+        overflow: hidden;
+      }
+
+
+      #legacyPracticeRoot #wordMatchContainer{ display: flex; }
+
+      #legacyPracticeRoot #wordMatchContainer .game{
+        width: 100%;
+        height: 100%;
+        min-height: 0;
+        grid-auto-rows: minmax(0, 1fr);
+        gap: 6px;
+      }
+
+      #legacyPracticeRoot #wordMatchContainer .card{
+        min-height: 0;
+        padding: 6px 8px;
+        border-radius: 12px;
+        border-bottom-width: 3px;
+        font-size: clamp(12px, 3.45vw, 16px);
+        line-height: 1.12;
+      }
+
+      #legacyPracticeRoot #wordMatchContainer .card:active:not(.disabled):not(.correct){
+        transform: translateY(1px);
+        border-bottom-width: 2px;
+        margin-bottom: 0;
+      }
+
+
+      #legacyPracticeRoot .typing-panel, #legacyPracticeRoot .sentence-panel{
+        padding: 12px 10px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      #legacyPracticeRoot .typing-word{
+        font-size: clamp(20px, 6.2vw, 28px);
+        line-height: 1.12;
+        margin: 2px 0 4px;
+      }
+
+      #legacyPracticeRoot .typing-help{ margin-bottom: 8px; font-size: 12px; }
+
+      #legacyPracticeRoot .typing-clue, #legacyPracticeRoot .progressive-clue{
+        padding: 8px 9px;
+        margin-bottom: 8px;
+        font-size: clamp(16px, 4.7vw, 19px);
+        line-height: 1.35;
+      }
+
+      #legacyPracticeRoot .typing-result{ margin-top: 8px; min-height: 18px; font-size: 13px; }
+
+      #legacyPracticeRoot .typing-actions.practice-actions, #legacyPracticeRoot .sentence-actions.practice-actions{ gap: 7px; }
+
+      #legacyPracticeRoot .typing-actions.practice-actions .primary-action, #legacyPracticeRoot .sentence-actions.practice-actions .primary-action{
+        min-height: 48px;
+        font-size: 16px;
+      }
+
+      #legacyPracticeRoot .typing-actions.practice-actions button, #legacyPracticeRoot .sentence-actions.practice-actions button{
+        padding: 8px 10px;
+        border-radius: 13px;
+      }
+
+
+      #legacyPracticeRoot .sentence-panel{
+        display: flex;
+        flex-direction: column;
+      }
+
+      #legacyPracticeRoot .sentence-english{
+        font-size: clamp(15px, 4.4vw, 19px);
+        line-height: 1.24;
+        margin-bottom: 4px;
+      }
+
+      #legacyPracticeRoot .sentence-help{ margin-bottom: 2px; font-size: 12px; line-height: 1.2; }
+
+      #legacyPracticeRoot .sentence-meta{ margin-bottom: 8px; font-size: 11px; line-height: 1.15; }
+
+      #legacyPracticeRoot .sentence-target{
+        min-height: 0;
+        margin-bottom: 8px;
+        font-size: 15px;
+        line-height: 1.5;
+      }
+
+      #legacyPracticeRoot .sentence-bank{ gap: 4px; margin-bottom: 8px; }
+
+      #legacyPracticeRoot .bank-word{
+        min-height: 36px;
+        padding: 6px 10px;
+        border-radius: 12px;
+        border-bottom-width: 3px !important;
+        font-size: 13.5px;
+        line-height: 1.12;
+      }
+
+      #legacyPracticeRoot .blank-chip{ min-height: 30px; padding: 3px 9px; font-size: 14px; }
+
+      #legacyPracticeRoot .blank-input{ min-height: 32px; font-size: 15px; }
+
+
+      html.integrated-practice-active.order-practice-active #legacyPracticeRoot .main{
+        padding-bottom: 8px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode{
+        height: 100%;
+        max-height: 100%;
+        padding: 10px 10px 8px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-english{
+        flex: 0 0 auto;
+        padding-right: 68px;
+        margin-bottom: 4px;
+        font-size: clamp(14px, 4.15vw, 18px);
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-target{
+        flex: 0 0 auto;
+        margin-bottom: 4px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank{
+        flex: 0 0 auto;
+        margin-bottom: 4px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-meta.under-bank{
+        flex: 0 0 auto;
+        margin: -1px 0 3px;
+        min-height: 12px;
+        font-size: 10.5px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .order-build{
+        height: var(--order-build-h, 54px);
+        min-height: 0;
+        max-height: var(--order-build-h, 54px);
+        padding: var(--order-build-pad, 6px);
+        margin-bottom: 5px;
+        border-radius: 10px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank.order-bank{
+        height: var(--order-bank-h, 68px);
+        min-height: 0;
+        max-height: var(--order-bank-h, 68px);
+        margin-bottom: 4px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .order-chip, #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank.order-bank .bank-word{
+        min-height: var(--order-chip-minh);
+        padding-top: var(--order-chip-pady);
+        padding-bottom: var(--order-chip-pady);
+        font-size: var(--order-chip-font);
+        line-height: 1.08;
+        border-bottom-width: 3px !important;
+        max-width: 100%;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .order-chip:active:not(:disabled), #legacyPracticeRoot .sentence-panel.order-mode .bank-word:active:not(:disabled):not(.used){
+        transform: none;
+        border-bottom-width: 3px !important;
+        margin-bottom: 0;
+        filter: brightness(0.97);
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-actions{
+        left: max(10px, env(safe-area-inset-left));
+        right: max(10px, env(safe-area-inset-right));
+        bottom: max(10px, calc(env(safe-area-inset-bottom) + 8px));
+        padding: 5px;
+        min-height: 0;
+        gap: 5px;
+        border-radius: 14px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-actions button{
+        min-height: 38px;
+        padding: 7px 8px;
+        font-size: 13px;
+        border-radius: 11px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-result:not(:empty){
+        bottom: max(66px, calc(env(safe-area-inset-bottom) + 62px));
+        padding: 7px 10px;
+        font-size: 12.5px;
+        max-height: 64px;
+        overflow: hidden;
+      }
+
+    }
+
+
+    @media (pointer: coarse) and (hover: none) and (max-aspect-ratio: 13/10) and (max-height: 790px){
+      #legacyPracticeRoot .appbar-inner{ padding-top: 4px; padding-bottom: 4px; }
+
+      #legacyPracticeRoot .main{ padding-top: 4px; padding-bottom: 6px; }
+
+      #legacyPracticeRoot .context-chip{ min-height: 32px; padding-top: 4px; padding-bottom: 4px; }
+
+      #legacyPracticeRoot .chip-main small{ display: none; }
+
+      #legacyPracticeRoot .play-meta{ display: none; }
+
+      #legacyPracticeRoot .gate-strip{ padding-top: 4px; padding-bottom: 4px; }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-english{ font-size: clamp(13px, 4vw, 17px); line-height: 1.18; }
+
+      #legacyPracticeRoot .sentence-panel.order-mode.order-micro .order-chip, #legacyPracticeRoot .sentence-panel.order-mode.order-micro .sentence-bank.order-bank .bank-word{ font-size: 11px; }
+
+    }
+
+
+    @media (max-width: 420px){
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-actions button{
+        padding-left: 7px;
+        padding-right: 7px;
+        font-size: 13px;
+      }
+
+    }
+
+    /* Per-word correctness feedback after a check in order mode. */
+    #legacyPracticeRoot .order-chip.ok{
+      background: var(--ok-soft, #dcfce7) !important;
+      border-color: var(--ok, #16a34a) !important;
+      border-bottom-color: var(--ok, #16a34a) !important;
+    }
+
+    #legacyPracticeRoot .order-chip.bad{
+      background: var(--ko-soft, #fee2e2) !important;
+      border-color: var(--ko, #dc2626) !important;
+      border-bottom-color: var(--ko, #dc2626) !important;
+    }
+
+    #legacyPracticeRoot .sentence-actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    #legacyPracticeRoot .sentence-actions button{ flex: 1 1 auto; }
+
+    #legacyPracticeRoot .sentence-result{
+      margin-top: 12px;
+      font-size: 14px;
+      min-height: 1.4em;
+      font-weight: 500;
+    }
+
+
+    /* ---------- Empty state ---------- */
+    #legacyPracticeRoot .empty-state{
+      text-align: center;
+      padding: 56px 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-lg);
+    }
+
+    #legacyPracticeRoot .empty-state h2{
+      font-family: var(--font-display);
+      font-size: 22px;
+      font-weight: 800;
+      margin: 0 0 8px;
+      color: var(--text);
+      text-transform: none;
+      letter-spacing: -0.005em;
+    }
+
+    #legacyPracticeRoot .empty-state p{
+      font-size: 14px;
+      color: var(--text-muted);
+      margin: 0 0 20px;
+    }
+
+    #legacyPracticeRoot .empty-state button{ min-width: 200px; }
+
+
+    /* ---------- Modals ---------- */
+    #legacyPracticeRoot .modal-backdrop{
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      backdrop-filter: blur(3px);
+      -webkit-backdrop-filter: blur(3px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+
+    #legacyPracticeRoot .modal-backdrop.active{ display: flex; }
+
+
+    /* "Bottom sheet" variant: anchor the modal card to the bottom of the
+       screen on portrait phones, so action buttons (like der/die/das) sit
+       in the thumb-reach zone. On wider screens (tablets, landscape) the
+       modal stays centered as normal. */
+    /* Article modal sits in the natural thumb-reach zone — around the lower
+       third of the screen, where the user's eyes are also focused (the cards
+       they just matched). We anchor it with padding-top: 55vh so the card
+       starts roughly at vertical 55% of the viewport, leaving the actual
+       der/die/das buttons centered around 65–75% — comfortable for thumbs.
+       On tablets/landscape, the modal stays vertically centred. */
+    @media (orientation: portrait) and (max-width: 700px){
+      #legacyPracticeRoot .modal-backdrop.bottom-sheet{
+        align-items: flex-start;
+        padding: 55vh 12px calc(20px + env(safe-area-inset-bottom));
+      }
+
+      #legacyPracticeRoot .modal-backdrop.bottom-sheet .modal-card{
+        max-width: 100%;
+        border-radius: 20px;
+      }
+
+    }
+
+
+    /* Quick-switch sheet: slides up from the bottom edge on phones, stays a
+       centered card on wide screens. */
+    @media (max-width: 700px){
+      #legacyPracticeRoot #quickSheet{ align-items: flex-end; padding: 0; }
+
+      #legacyPracticeRoot #quickSheet .modal-card{
+        max-width: 100%;
+        width: 100%;
+        border-radius: 22px 22px 0 0;
+        padding: 20px 18px calc(20px + env(safe-area-inset-bottom));
+        max-height: 88vh;
+      }
+
+    }
+
+
+    #legacyPracticeRoot .modal-card{
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      width: 100%;
+      max-width: 380px;
+      max-height: 88vh;
+      overflow-y: auto;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+    }
+
+    #legacyPracticeRoot .modal-card.wide{ max-width: 540px; }
+
+    #legacyPracticeRoot .modal-title{
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 800;
+      margin: 0 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    #legacyPracticeRoot .modal-subtitle{
+      font-family: var(--font-display);
+      font-size: 26px;
+      font-weight: 800;
+      text-align: center;
+      margin: 0 0 16px;
+      letter-spacing: -0.01em;
+    }
+
+    #legacyPracticeRoot .modal-section-title{
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin: 16px 0 8px;
+    }
+
+
+    /* Article modal */
+    #legacyPracticeRoot .article-buttons{
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+    }
+
+    #legacyPracticeRoot .article-btn{
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 18px 0;
+      font-size: 18px;
+      font-weight: 600;
+      text-align: center;
+    }
+
+    #legacyPracticeRoot .article-btn:hover:not(:disabled){
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    #legacyPracticeRoot .article-key{
+      font-size: 11px;
+      font-weight: 400;
+      color: var(--text-faint);
+      margin-top: 4px;
+    }
+
+
+    /* Settings modal */
+    #legacyPracticeRoot .settings-section{
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface);
+      margin-bottom: 8px;
+      overflow: hidden;
+    }
+
+    #legacyPracticeRoot .settings-section[open]{ background: var(--surface); }
+
+    #legacyPracticeRoot .settings-section > summary{
+      list-style: none;
+      cursor: pointer;
+      padding: 12px 14px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      user-select: none;
+    }
+
+    #legacyPracticeRoot .settings-section > summary::-webkit-details-marker{ display: none; }
+
+    #legacyPracticeRoot .settings-section > summary::after{
+      content: "▾";
+      color: var(--text-faint);
+      font-size: 12px;
+      transition: transform 0.2s ease;
+    }
+
+    #legacyPracticeRoot .settings-section[open] > summary::after{ transform: rotate(180deg); }
+
+    #legacyPracticeRoot .settings-section-body{
+      padding: 4px 14px 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    #legacyPracticeRoot .settings-actions{
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
+    #legacyPracticeRoot .settings-actions button{ flex: 1 1 calc(50% - 4px); }
+
+    #legacyPracticeRoot .settings-actions .close-btn{ flex: 1 1 100%; }
+
+    #legacyPracticeRoot .session-controls-summary{
+      display:grid; gap:10px; padding:12px; border:1px solid var(--line);
+      border-radius:16px; background:var(--surface2);
+    }
+
+    #legacyPracticeRoot .session-controls-grid{
+      display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px;
+    }
+
+    #legacyPracticeRoot .session-controls-stat{
+      min-width:0; padding:10px; border:1px solid var(--line); border-radius:12px;
+      background:var(--surface);
+    }
+
+    #legacyPracticeRoot .session-controls-stat b{display:block;font-size:17px;line-height:1.15;color:var(--text)}
+
+    #legacyPracticeRoot .session-controls-stat span{display:block;margin-top:3px;font-size:10px;line-height:1.3;color:var(--muted)}
+
+    #legacyPracticeRoot .session-controls-explanation{margin:0;font-size:11px;line-height:1.45;color:var(--muted)}
+
+    #legacyPracticeRoot .session-controls-shortcuts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+
+    #legacyPracticeRoot .session-controls-shortcuts button{min-height:40px}
+
+    #legacyPracticeRoot .session-controls-shortcuts button.hidden{display:none!important}
+
+
+    /* Stats modal */
+    #legacyPracticeRoot .stats-grid{
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    #legacyPracticeRoot .stat-cell{
+      background: var(--surface-2);
+      border-radius: var(--radius-md);
+      padding: 14px 12px;
+      text-align: center;
+      border: 1px solid var(--border);
+    }
+
+    #legacyPracticeRoot .stat-cell .stat-value{
+      display: block;
+      font-family: var(--font-display);
+      font-size: 28px;
+      font-weight: 800;
+      color: var(--primary);
+      letter-spacing: -0.015em;
+      line-height: 1.1;
+    }
+
+    #legacyPracticeRoot .stat-cell .stat-label{
+      display: block;
+      font-size: 11px;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 4px;
+    }
+
+    #legacyPracticeRoot .hardest-list{
+      display: grid;
+      gap: 8px;
+    }
+
+    #legacyPracticeRoot .hardest-item{
+      background: var(--surface-2);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-size: 13px;
+      line-height: 1.4;
+      border: 1px solid var(--border);
+    }
+
+    #legacyPracticeRoot .hardest-item .meta{ color: var(--text-faint); font-size: 12px; margin-top: 4px; }
+
+    #legacyPracticeRoot .doctor-grid{
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    #legacyPracticeRoot .doctor-cell{
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      min-width: 0;
+    }
+
+    #legacyPracticeRoot .doctor-cell .value{
+      display: block;
+      font-family: var(--font-display);
+      font-size: 20px;
+      font-weight: 850;
+      line-height: 1.1;
+      color: var(--text);
+    }
+
+    #legacyPracticeRoot .doctor-cell .label{
+      display: block;
+      margin-top: 3px;
+      font-size: 11px;
+      line-height: 1.25;
+      color: var(--text-faint);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    #legacyPracticeRoot .doctor-note{
+      margin: -6px 0 16px;
+      font-size: 12px;
+      line-height: 1.4;
+      color: var(--text-muted);
+    }
+
+
+    /* Gate detail modal */
+    #legacyPracticeRoot .gate-detail-row{
+      display: flex;
+      justify-content: space-between;
+      padding: 8px 0;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    #legacyPracticeRoot .gate-detail-row:last-child{ border-bottom: none; }
+
+    #legacyPracticeRoot .gate-detail-row .label{ color: var(--text-muted); }
+
+    #legacyPracticeRoot .gate-detail-row .value{
+      color: var(--text);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+
+    /* Built-in deck list */
+    #legacyPracticeRoot .builtin-item{
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-2);
+    }
+
+    #legacyPracticeRoot .builtin-item-meta{
+      font-size: 12px;
+      color: var(--text-faint);
+    }
+
+
+    /* ---------- Toast ---------- */
+    #legacyPracticeRoot .toast{
+      position: fixed;
+      left: 50%;
+      bottom: 80px;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      font-size: 14px;
+      max-width: calc(100vw - 32px);
+      z-index: 200;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+      box-shadow: var(--shadow-lg);
+    }
+
+    #legacyPracticeRoot .toast.visible{ opacity: 1; }
+
+
+    /* ---------- Helpers ---------- */
+    #legacyPracticeRoot .hidden{ display: none !important; }
+
+
+
+    /* ---------- Mobile keyboard ergonomics ----------
+       Do not let an automatically opened soft keyboard compress the whole
+       practice layout. On phones we also hide non-essential chrome while an
+       input has focus, leaving the clue + input + action row in view. */
+    @media (max-width: 700px){
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .appbar{ position: static; }
+
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .install-banner, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .context-strip, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .gate-strip, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .play-meta, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .game-area-spacer{ display: none !important; }
+
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .main{
+        padding: 8px 12px calc(16px + env(safe-area-inset-bottom));
+      }
+
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .typing-panel, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .sentence-panel{
+        padding: 16px 14px;
+        border-radius: 16px;
+      }
+
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .typing-word, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .sentence-english{
+        font-size: 23px;
+        margin-top: 0;
+        margin-bottom: 4px;
+      }
+
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .typing-help, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .sentence-help, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .sentence-meta{
+        margin-bottom: 8px;
+      }
+
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .progressive-clue, html.integrated-practice-active.keyboard-open #legacyPracticeRoot .typing-clue{
+        font-size: 16px;
+        line-height: 1.45;
+        max-height: 30vh;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+      }
+
+      html.integrated-practice-active.keyboard-open #legacyPracticeRoot .level-dots{ margin-bottom: 6px; }
+
+    }
+
+
+    /* ---------- Responsive ---------- */
+    @media (min-width: 700px){
+      #legacyPracticeRoot .main{ padding: 24px 28px 80px; }
+
+      #legacyPracticeRoot .brand{ font-size: 22px; }
+
+      #legacyPracticeRoot .game{ gap: 14px; }
+
+      #legacyPracticeRoot .card{ min-height: 84px; padding: 16px 20px; font-size: 19px; }
+
+      #legacyPracticeRoot .typing-word{ font-size: 40px; }
+
+      #legacyPracticeRoot .sentence-english{ font-size: 24px; }
+
+      #legacyPracticeRoot .sentence-target{ font-size: 19px; line-height: 2.4; }
+
+      #legacyPracticeRoot .stats-grid{ grid-template-columns: repeat(4, 1fr); }
+
+      #legacyPracticeRoot .modal-card{ padding: 28px; }
+
+    }
+
+
+    @media (max-width: 360px){
+      #legacyPracticeRoot .card{ min-height: 68px; padding: 12px 10px; font-size: 16px; }
+
+      #legacyPracticeRoot .typing-word{ font-size: 26px; }
+
+      #legacyPracticeRoot .sentence-english{ font-size: 17px; }
+
+    }
+
+
+
+    /* ---------- v81: stable order-mode viewport engine ----------
+       The reorder task must behave like a one-screen touch game: no page scroll,
+       no hidden last chips, no stretched answer-line gaps, and no Help/Why
+       controls covering the answer/bank area. */
+    #legacyPracticeRoot .order-build{
+      align-content: flex-start !important;
+      justify-content: flex-start !important;
+      align-items: flex-start !important;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools{
+      top: 6px;
+      right: 10px;
+      height: 24px;
+      gap: 4px;
+      z-index: 42;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .hint-toggle, #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .explain-toggle{
+      min-height: 24px;
+      height: 24px;
+      box-shadow: none !important;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .hint-toggle{
+      width: 24px;
+      min-width: 24px;
+      font-size: 12px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .learning-tools .explain-toggle{
+      padding: 0 8px;
+      font-size: 10.5px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-english{
+      min-height: 28px;
+      padding-right: 82px;
+      margin-bottom: 8px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .order-build, #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank.order-bank{
+      width: 100%;
+      max-width: 100%;
+      flex-shrink: 0;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .order-chip, #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank.order-bank .bank-word{
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+      line-height: 1.05;
+      box-sizing: border-box;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode .sentence-target{
+      line-height: 1.1;
+    }
+
+    @media (pointer: coarse) and (hover: none) and (max-aspect-ratio: 13/10){
+      #legacyPracticeRoot .sentence-panel.order-mode{
+        padding-top: 8px;
+        padding-left: 9px;
+        padding-right: 9px;
+        padding-bottom: 6px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-english{
+        font-size: clamp(13px, 3.95vw, 17px);
+        line-height: 1.16;
+        min-height: 27px;
+        margin-bottom: 6px;
+        padding-right: 78px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-target{
+        margin-bottom: 4px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .order-build{
+        padding: var(--order-build-pad, 5px);
+        border-radius: 10px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-bank.order-bank{
+        margin-bottom: 3px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode.order-pico .order-chip, #legacyPracticeRoot .sentence-panel.order-mode.order-pico .sentence-bank.order-bank .bank-word{
+        border-bottom-width: 2px !important;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode .sentence-meta.under-bank{
+        margin: -1px 0 2px;
+      }
+
+    }
+
+
+
+    /* ============================================================
+       v86 unified mobile sentence fitting
+       Long sentence exercises are compressed from the outside in: chrome,
+       prompt, chips and gaps. Clipping is never accepted. Internal scrolling
+       is an emergency fallback only after the smallest usable density.
+       ============================================================ */
+    #legacyPracticeRoot .sentence-panel.order-mode.order-atto{
+      --order-gap: 1px;
+      --order-chip-font: 9px;
+      --order-chip-pady: 2px;
+      --order-chip-padx-bank: 4px;
+      --order-chip-padx-build: 4px;
+      --order-chip-minh: 21px;
+      --order-chip-radius: 7px;
+      --order-build-pad: 4px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode.order-overflow-fallback{
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      padding-bottom: 76px !important;
+      scroll-padding-bottom: 86px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.order-mode.order-overflow-fallback .order-build, #legacyPracticeRoot .sentence-panel.order-mode.order-overflow-fallback .sentence-bank.order-bank{
+      max-height: none !important;
+      overflow: visible !important;
+      contain: none !important;
+    }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-compact{ padding: 9px 9px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-compact .sentence-english{ font-size: 14px; line-height: 1.18; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-compact .sentence-help{ font-size: 11px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-compact .sentence-meta{ margin-bottom: 5px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-compact .sentence-target{ font-size: 14px; line-height: 1.38; margin-bottom: 5px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-compact .sentence-bank{ gap: 3px; margin-bottom: 5px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-compact .bank-word{ min-height: 32px; padding: 5px 8px; font-size: 12.5px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-dense{ padding: 7px 8px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-dense .sentence-english{ font-size: 13px; line-height: 1.15; margin-bottom: 2px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-dense .sentence-help{ font-size: 10.5px; line-height: 1.1; margin-bottom: 1px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-dense .sentence-meta{ font-size: 10px; line-height: 1.05; margin-bottom: 3px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-dense .sentence-target{ font-size: 13px; line-height: 1.28; margin-bottom: 4px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-dense .sentence-bank{ gap: 2px; margin-bottom: 4px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-dense .bank-word{ min-height: 29px; padding: 4px 7px; border-bottom-width: 2px !important; font-size: 11.5px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-micro{ padding: 6px 7px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-micro .sentence-english{ font-size: 12px; line-height: 1.12; padding-right: 62px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-micro .sentence-help{ display: none; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-micro .sentence-meta{ font-size: 9.5px; margin-bottom: 2px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-micro .sentence-target{ font-size: 12px; line-height: 1.22; margin-bottom: 3px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-micro .sentence-bank{ gap: 2px; margin-bottom: 3px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-micro .bank-word{ min-height: 26px; padding: 3px 6px; border-bottom-width: 2px !important; border-radius: 9px; font-size: 10.5px; }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-scroll{
+      overflow-y: auto !important;
+      overscroll-behavior: contain;
+      -webkit-overflow-scrolling: touch;
+      scroll-padding-bottom: 60px;
+    }
+
+    #legacyPracticeRoot .sentence-panel.sentence-fit-scroll .sentence-actions.practice-actions{
+      position: sticky;
+      bottom: 0;
+      z-index: 4;
+      padding-top: 6px;
+      background: linear-gradient(to bottom, transparent, var(--surface) 22%);
+    }
+
+    @media (pointer: coarse) and (hover: none) and (max-aspect-ratio: 13/10){
+      #legacyPracticeRoot .sentence-panel.order-mode.order-atto .sentence-english{
+        font-size: 11px;
+        line-height: 1.08;
+        margin-bottom: 2px;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode.order-atto .order-chip, #legacyPracticeRoot .sentence-panel.order-mode.order-atto .sentence-bank.order-bank .bank-word{
+        border-width: 1px !important;
+        border-bottom-width: 2px !important;
+      }
+
+      #legacyPracticeRoot .sentence-panel.order-mode.order-atto .sentence-target, #legacyPracticeRoot .sentence-panel.order-mode.order-atto .sentence-bank{ margin-bottom: 2px; }
+
+    }
+
+
+    /* v88: protect the original physical Match-card appearance from later
+       generic/mobile button rules. The cards remain compact enough to fit,
+       but keep the raised bottom edge, weight and tactile press. */
+    #legacyPracticeRoot #wordMatchContainer .card{
+      background: linear-gradient(180deg, var(--surface) 0%, #fbfdff 100%);
+      border: 2px solid var(--border);
+      border-bottom: 4px solid var(--border-strong);
+      border-radius: 14px;
+      box-shadow: 0 2px 0 rgba(15,23,42,.035);
+      font-weight: 700;
+    }
+
+    #legacyPracticeRoot #wordMatchContainer .card:hover:not(.correct):not(.disabled){
+      border-color: var(--border-strong);
+      box-shadow: 0 3px 0 rgba(15,23,42,.045);
+    }
+
+    #legacyPracticeRoot #wordMatchContainer .card.selected{
+      background: var(--primary-soft);
+      border-color: var(--primary);
+      border-bottom-color: var(--primary);
+      color: var(--primary);
+    }
+
+    #legacyPracticeRoot #wordMatchContainer .card.correct{
+      background: var(--success-soft);
+      border-color: var(--success);
+      border-bottom-color: var(--success);
+    }
+
+    #legacyPracticeRoot #wordMatchContainer .card.wrong{
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      border-bottom-color: var(--danger);
+    }
+
+    @media (pointer: coarse) and (hover: none) and (max-aspect-ratio: 13/10){
+      #legacyPracticeRoot #wordMatchContainer .card{
+        padding: 7px 9px;
+        border-radius: 14px;
+        border-bottom-width: 4px;
+        font-size: clamp(13px, 3.55vw, 16px);
+        line-height: 1.14;
+      }
+
+      #legacyPracticeRoot #wordMatchContainer .card:active:not(.disabled):not(.correct){
+        transform: translateY(2px);
+        border-bottom-width: 2px;
+        margin-bottom: 2px;
+      }
+
+    }
+
+
+
